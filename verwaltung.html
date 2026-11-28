@@ -84,7 +84,7 @@ button {
     <input id="pv" type="number" min="0" step="1" placeholder="Wird vom Administrator festgelegt">
 
     <label>Bilddatei oder Bildpfad</label>
-    <input id="image" placeholder="z. B. bilder/produkt.png">
+    <input id="image" type="file" accept="image/*">
 
     <button type="submit">Produkt speichern</button>
   </form>
@@ -127,9 +127,15 @@ function showProducts() {
     remove.textContent = "Löschen";
     remove.onclick = () => deleteProduct(index);
 
-    item.append(title, category, description, details, edit, remove);
-    list.appendChild(item);
-  });
+
+    const image = document.createElement("img");
+image.src = product.image;
+image.alt = product.name;
+image.style.width = "100%";
+image.style.maxWidth = "220px";
+image.style.borderRadius = "10px";
+image.style.marginBottom = "12px";
+   item.append(image, title, category, description, details, edit, remove);
 
   if (products.length === 0) {
     list.textContent = "Noch keine Produkte angelegt.";
@@ -137,22 +143,37 @@ function showProducts() {
 }
 
 document.getElementById("productForm").addEventListener("submit", function(event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  products.push({
-    name: document.getElementById("name").value,
-    category: document.getElementById("category").value,
-    description: document.getElementById("description").value,
-    price: document.getElementById("price").value,
-    pv: document.getElementById("pv").value,
-    image: document.getElementById("image").value
-  });
+    const imageFile = document.getElementById("image").files[0];
 
-  localStorage.setItem("dnProducts", JSON.stringify(products));
-  this.reset();
-  showProducts();
+    function saveProduct(imageData) {
+        products.push({
+            name: document.getElementById("name").value,
+            category: document.getElementById("category").value,
+            description: document.getElementById("description").value,
+            price: document.getElementById("price").value,
+            pv: document.getElementById("pv").value,
+            image: imageData
+        });
+
+        localStorage.setItem("dnProducts", JSON.stringify(products));
+        document.getElementById("productForm").reset();
+        showProducts();
+    }
+
+    if (imageFile) {
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            saveProduct(reader.result);
+        };
+
+        reader.readAsDataURL(imageFile);
+    } else {
+        saveProduct("");
+    }
 });
-
 function deleteProduct(index) {
   if (confirm("Produkt wirklich löschen?")) {
     products.splice(index, 1);

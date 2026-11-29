@@ -3,179 +3,63 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DN FLEET – Produktverwaltung</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DN FLEET – Zentrale Shopverwaltung</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 24px;
-  background: #07182b;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  background: #102c46;
-  border: 2px solid #d6ad45;
-  border-radius: 15px;
-  padding: 25px;
-}
-
-h1, h2, h3 { color: #d6ad45; }
-
-h1 { font-size: 28px; }
-
-.section {
-  border-top: 1px solid #80672f;
-  margin-top: 25px;
-  padding-top: 15px;
-}
-
-label {
-  display: block;
-  margin-top: 14px;
-  font-weight: bold;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border-radius: 7px;
-  border: 1px solid #d6ad45;
-  background: #07182b;
-  color: white;
-}
-
-textarea { min-height: 90px; }
-
-input[type="checkbox"] {
-  width: auto;
-  margin-right: 8px;
-}
-
-button {
-  padding: 11px 17px;
-  margin: 8px 5px 8px 0;
-  border: 0;
-  border-radius: 7px;
-  background: #d6ad45;
-  color: #07182b;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: #244765;
-  color: white;
-  border: 1px solid #d6ad45;
-}
-
-button.danger { background: #a83232; color: white; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.product {
-  border: 1px solid #d6ad45;
-  border-radius: 10px;
-  padding: 15px;
-  margin-top: 16px;
-  background: #0b2035;
-}
-
-.product img {
-  width: 100%;
-  max-height: 190px;
-  object-fit: contain;
-  border-radius: 8px;
-  cursor: pointer;
-  background: #fff;
-}
-
-.small { color: #e4c36c; font-size: 14px; }
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.gallery-item {
-  border: 1px solid #d6ad45;
-  padding: 6px;
-  border-radius: 8px;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 90px;
-  object-fit: contain;
-  background: white;
-  cursor: pointer;
-}
-
-.gallery-item button {
-  padding: 6px;
-  font-size: 12px;
-  width: 100%;
-}
-
-#imageModal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.92);
-  z-index: 10;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-#imageModal img {
-  max-width: 90%;
-  max-height: 80vh;
-  object-fit: contain;
-}
-
-.modalClose {
-  position: absolute;
-  top: 15px;
-  right: 20px;
-  font-size: 24px;
-}
-
-.status {
-  color: #e4c36c;
-  font-weight: bold;
-}
-
-@media(max-width:600px) {
-  body { padding: 8px; }
-  .container { padding: 14px; }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#07182b;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:1150px;margin:auto;background:#102c46;border:2px solid #d6ad45;border-radius:15px;padding:25px}
+h1,h2,h3{color:#d6ad45}
+h1{font-size:28px}
+.section{border-top:1px solid #80672f;margin-top:26px;padding-top:18px}
+label{display:block;margin-top:13px;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;margin-top:6px;border:1px solid #d6ad45;border-radius:7px;background:#07182b;color:white}
+textarea{min-height:85px}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{padding:11px 16px;margin:7px 5px 7px 0;border:0;border-radius:7px;background:#d6ad45;color:#07182b;font-weight:bold;cursor:pointer}
+button.secondary{background:#244765;color:white;border:1px solid #d6ad45}
+button.danger{background:#a83232;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.shop-card,.product{background:#0b2035;border:1px solid #d6ad45;border-radius:10px;padding:16px;margin-top:12px}
+.shop-card h3{margin-top:0}
+.status{color:#e4c36c;font-weight:bold}
+.small{font-size:13px;color:#e4c36c}
+.switchline{display:flex;align-items:center;gap:9px;margin-top:12px}
+.switchline input{width:auto;margin:0;transform:scale(1.2)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:12px}
+.gallery-item{border:1px solid #d6ad45;border-radius:8px;padding:6px}
+.gallery-item img{width:100%;height:90px;object-fit:contain;background:#fff;border-radius:5px;cursor:pointer}
+.gallery-item button{width:100%;font-size:11px;padding:6px 3px}
+.product-main-image{width:100%;max-width:220px;height:150px;object-fit:contain;background:#fff;border-radius:8px}
+.placeholder{width:100%;max-width:220px;height:150px;border:1px solid #d6ad45;border-radius:8px;background:#07182b;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#d6ad45;font-weight:bold}
+#imageModal{display:none;position:fixed;inset:0;background:#000e;z-index:10;align-items:center;justify-content:center;padding:20px}
+#imageModal img{max-width:90%;max-height:82vh;object-fit:contain}
+#imageModal button{position:absolute;right:20px;top:15px}
+.notice{background:#243d53;border-left:4px solid #d6ad45;padding:12px;border-radius:5px;margin-top:15px}
+@media(max-width:600px){body{padding:8px}.container{padding:14px}h1{font-size:23px}}
 </style>
 </head>
-
 <body>
 <div class="container">
 
-<h1>⚓ DN FLEET – Produktverwaltung</h1>
-<p>Offizielle Verwaltung für DN FLEET MARKET</p>
+<h1>⚓ DN FLEET – Zentrale Shopverwaltung</h1>
+<p>Die zentrale Kapitänsbrücke für alle drei DN FLEET Shops.</p>
 
-<form id="productForm">
+<div class="notice">
+<strong>Hinweis:</strong> Diese Version ist ein Verwaltungsprototyp.
+Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeichert.
+</div>
 
 <div class="section">
-<h2>1. Produktdaten</h2>
+<h2>1. Shop-Steuerung</h2>
+<p>Hier kannst du die drei Shopbereiche vorläufig ein- und ausschalten.</p>
+<div id="shopControls" class="shop-grid"></div>
+</div>
+
+<div class="section">
+<h2>2. Neues Produkt anlegen</h2>
+<form id="productForm">
 
 <label>Produktname *</label>
 <input id="name" required placeholder="Name des Produkts">
@@ -183,6 +67,15 @@ button.danger { background: #a83232; color: white; }
 <label>Artikelnummer / SKU</label>
 <input id="sku" placeholder="z. B. DN-10001">
 
+<label>In welchen Shops soll das Produkt erscheinen?</label>
+<div class="shop-card">
+<label class="switchline"><input type="checkbox" id="shopMarket" value="market"> DN FLEET MARKET</label>
+<label class="switchline"><input type="checkbox" id="shopFan" value="fan"> DN FLEET FAN-SHOP</label>
+<label class="switchline"><input type="checkbox" id="shopPartner" value="partner"> DN FLEET PARTNER-SHOP</label>
+</div>
+
+<div class="grid">
+<div>
 <label>Hauptkategorie</label>
 <select id="category">
 <option>Küche & Genuss</option>
@@ -190,14 +83,19 @@ button.danger { background: #a83232; color: white; }
 <option>Haushalt & Wohnen</option>
 <option>Technik & Elektronik</option>
 <option>Freizeit & Hobby</option>
+<option>Fanartikel</option>
+<option>Werbemittel</option>
 <option>Weitere Produkte</option>
 </select>
-
+</div>
+<div>
 <label>Unterkategorie</label>
-<input id="subcategory" placeholder="z. B. Kochgeschirr">
+<input id="subcategory" placeholder="z. B. Tassen">
+</div>
+</div>
 
 <label>Produktbeschreibung</label>
-<textarea id="description" placeholder="Produktbeschreibung"></textarea>
+<textarea id="description" placeholder="Produktbeschreibung eingeben"></textarea>
 
 <div class="grid">
 <div>
@@ -233,34 +131,30 @@ button.danger { background: #a83232; color: white; }
 <option value="inactive">Deaktiviert</option>
 </select>
 
-<label>
+<label class="switchline">
 <input type="checkbox" id="published">
- Im DN FLEET MARKET veröffentlichen
+ Produkt zur Veröffentlichung freigeben
 </label>
-</div>
 
 <div class="section">
-<h2>2. Produktbilder</h2>
+<h2>3. Produktbilder</h2>
 <p>Ein Hauptbild und bis zu acht zusätzliche Bilder.</p>
-
-<label>Produktbilder auswählen (maximal 9)</label>
+<p class="small">Das erste Bild ist zunächst das Hauptbild. Du kannst die Reihenfolge später ändern.</p>
+<label>Bilder auswählen</label>
 <input id="images" type="file" accept="image/*" multiple>
-
 <div id="imagePreview" class="gallery"></div>
-<p class="small">Bei einer Bearbeitung ersetzt eine neu ausgewählte Bildauswahl die bisherige Galerie.</p>
 </div>
 
 <div class="section">
-<h2>3. Produktvideo</h2>
+<h2>4. Produktvideo</h2>
 <label>YouTube-Video-URL</label>
 <input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=...">
 </div>
 
 <div class="section">
-<h2>4. Länderzuordnung</h2>
-
-<label>Verfügbare Länder</label>
-<select id="countries" multiple size="4">
+<h2>5. Länderzuordnung</h2>
+<label>Verfügbare Länder (Mehrfachauswahl mit Strg)</label>
+<select id="countries" multiple size="5">
 <option value="DE">Deutschland</option>
 <option value="AT">Österreich</option>
 <option value="CH">Schweiz</option>
@@ -268,12 +162,10 @@ button.danger { background: #a83232; color: white; }
 <option value="BE">Belgien</option>
 <option value="PL">Polen</option>
 </select>
-<p class="small">Mehrere Länder können mit Strg ausgewählt werden. Die Länderauswahl ist zunächst eine Produktzuordnung, noch keine getrennte Preisverwaltung.</p>
 </div>
 
 <div class="section">
-<h2>5. Versandverwaltung</h2>
-
+<h2>6. Versanddaten</h2>
 <label>Versandziele</label>
 <input id="shippingCountries" placeholder="z. B. Deutschland, Österreich">
 
@@ -312,308 +204,383 @@ button.danger { background: #a83232; color: white; }
 <input id="tracking" placeholder="Sendungsnummer">
 </div>
 
+<input type="hidden" id="editIndex" value="-1">
 <button type="submit" id="saveButton">Produkt speichern</button>
 <button type="button" class="secondary" onclick="resetForm()">Formular zurücksetzen</button>
-<input type="hidden" id="editIndex" value="-1">
-
 </form>
+</div>
 
 <div class="section">
-<h2>6. Gespeicherte Produkte</h2>
+<h2>7. Produktübersicht</h2>
 <div id="productList"></div>
+</div>
+
+<div class="section">
+<h2>8. Bestell- und Umsatzverwaltung</h2>
+<p>Hier wird später die zentrale Bestell- und Umsatzübersicht eingebunden.</p>
+<div class="shop-grid">
+<div class="shop-card">
+<p class="small">Umsatz</p>
+<h2>–</h2>
+<p class="small">Noch keine zentrale Bestelldatenbank verbunden.</p>
+</div>
+<div class="shop-card">
+<p class="small">Bestellungen</p>
+<h2>–</h2>
+<p class="small">Noch keine Bestellverwaltung verbunden.</p>
+</div>
+</div>
 </div>
 
 </div>
 
 <div id="imageModal" onclick="closeImage()">
-<button class="modalClose">✕ Schließen</button>
-<img id="modalImage" alt="Produktbild">
+<button>Schließen ✕</button>
+<img id="modalImage" alt="Große Produktvorschau">
 </div>
 
 <script>
-const STORAGE_KEY = "dnFleetProductsV2";
-let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+const PRODUCT_KEY = "dnFleetProductsV3";
+const SHOP_KEY = "dnFleetShopSettingsV3";
+
+const shopDefinitions = [
+ {id:"market",name:"DN FLEET MARKET",description:"Offizieller Produktsortiment-Shop"},
+ {id:"fan",name:"DN FLEET FAN-SHOP",description:"Tassen, Kleidung und Fanartikel"},
+ {id:"partner",name:"DN FLEET PARTNER-SHOP",description:"Interne Werbemittel für Geschäftspartner"}
+];
+
+let products = JSON.parse(localStorage.getItem(PRODUCT_KEY) || "[]");
+let shopSettings = JSON.parse(localStorage.getItem(SHOP_KEY) || '{"market":true,"fan":true,"partner":false}');
 let selectedImages = [];
 
-const imageInput = document.getElementById("images");
+function saveAllProducts(){
+ localStorage.setItem(PRODUCT_KEY,JSON.stringify(products));
+}
 
-imageInput.addEventListener("change", async function() {
-  const files = Array.from(this.files);
+function saveShopSettings(){
+ localStorage.setItem(SHOP_KEY,JSON.stringify(shopSettings));
+}
 
-  if (files.length > 9) {
-    alert("Bitte höchstens 9 Bilder auswählen.");
-    this.value = "";
-    return;
+function renderShopControls(){
+ const area=document.getElementById("shopControls");
+ area.innerHTML="";
+
+ shopDefinitions.forEach(shop=>{
+  const card=document.createElement("div");
+  card.className="shop-card";
+
+  const title=document.createElement("h3");
+  title.textContent=shop.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=shop.description;
+
+  const line=document.createElement("label");
+  line.className="switchline";
+
+  const toggle=document.createElement("input");
+  toggle.type="checkbox";
+  toggle.checked=!!shopSettings[shop.id];
+
+  const text=document.createElement("span");
+  text.textContent=toggle.checked?"Shop aktiviert":"Shop deaktiviert";
+
+  toggle.addEventListener("change",()=>{
+   shopSettings[shop.id]=toggle.checked;
+   text.textContent=toggle.checked?"Shop aktiviert":"Shop deaktiviert";
+   saveShopSettings();
+  });
+
+  line.append(toggle,text);
+  card.append(title,desc,line);
+  area.append(card);
+ });
+}
+
+function resizeImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const max=1200;
+    const scale=Math.min(1,max/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.78));
+   };
+   img.onerror=reject;
+   img.src=reader.result;
+  };
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+document.getElementById("images").addEventListener("change",async function(){
+ const files=Array.from(this.files);
+ if(files.length>9){
+  alert("Bitte höchstens 9 Bilder auswählen.");
+  this.value="";
+  return;
+ }
+ selectedImages=[];
+ for(const file of files){
+  if(file.type.startsWith("image/")){
+   selectedImages.push(await resizeImage(file));
   }
-
-  selectedImages = [];
-
-  for (const file of files) {
-    if (!file.type.startsWith("image/")) continue;
-
-    const data = await resizeImage(file);
-    selectedImages.push(data);
-  }
-
-  showImagePreview();
+ }
+ showImagePreview();
 });
 
-function resizeImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
+function showImagePreview(){
+ const area=document.getElementById("imagePreview");
+ area.innerHTML="";
+ selectedImages.forEach((src,index)=>{
+  const card=document.createElement("div");
+  card.className="gallery-item";
+  const img=document.createElement("img");
+  img.src=src;
+  img.onclick=()=>openImage(src);
+  const label=document.createElement("p");
+  label.className="small";
+  label.textContent=index===0?"Hauptbild":"Bild "+(index+1);
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Entfernen";
+  remove.onclick=()=>{
+   selectedImages.splice(index,1);
+   showImagePreview();
+  };
+  card.append(img,label,remove);
+  area.append(card);
+ });
+}
 
-    reader.onload = function() {
-      const img = new Image();
+function getValue(id){
+ return document.getElementById(id).value;
+}
 
-      img.onload = function() {
-        const max = 1400;
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
+function selectedShops(){
+ return ["market","fan","partner"].filter(id=>document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1)).checked);
+}
 
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
+document.getElementById("productForm").addEventListener("submit",function(event){
+ event.preventDefault();
 
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+ const index=Number(getValue("editIndex"));
+ const old=index>=0?products[index]:null;
 
-        resolve(canvas.toDataURL("image/jpeg", 0.78));
-      };
+ const product={
+  name:getValue("name"),
+  sku:getValue("sku"),
+  shops:selectedShops(),
+  category:getValue("category"),
+  subcategory:getValue("subcategory"),
+  description:getValue("description"),
+  price:getValue("price"),
+  pv:getValue("pv"),
+  weight:getValue("weight"),
+  stock:getValue("stock"),
+  availability:getValue("availability"),
+  status:getValue("status"),
+  published:document.getElementById("published").checked,
+  images:document.getElementById("images").files.length?selectedImages:(old?old.images||[]:selectedImages),
+  youtube:getValue("youtube"),
+  countries:Array.from(document.getElementById("countries").selectedOptions).map(o=>o.value),
+  shippingCountries:getValue("shippingCountries"),
+  shippingMethod:getValue("shippingMethod"),
+  shippingCost:getValue("shippingCost"),
+  freeShipping:getValue("freeShipping"),
+  deliveryTime:getValue("deliveryTime"),
+  shippingStatus:getValue("shippingStatus"),
+  tracking:getValue("tracking")
+ };
 
-      img.onerror = reject;
-      img.src = reader.result;
-    };
+ if(!product.shops.length){
+  alert("Bitte mindestens einen Shop auswählen.");
+  return;
+ }
 
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+ try{
+  if(index>=0) products[index]=product;
+  else products.push(product);
+  saveAllProducts();
+  resetForm();
+  showProducts();
+  alert("Produkt wurde gespeichert.");
+ }catch(error){
+  alert("Speichern nicht möglich. Der Browser-Speicher könnte voll sein.");
+ }
+});
+
+function placeholder(){
+ const box=document.createElement("div");
+ box.className="placeholder";
+ const emblem=document.createElement("div");
+ emblem.textContent="⚓";
+ emblem.style.fontSize="38px";
+ const name=document.createElement("div");
+ name.textContent="DN FLEET";
+ name.style.letterSpacing="3px";
+ box.append(emblem,name);
+ return box;
+}
+
+function showProducts(){
+ const area=document.getElementById("productList");
+ area.innerHTML="";
+
+ if(!products.length){
+  area.textContent="Noch keine Produkte angelegt.";
+  return;
+ }
+
+ products.forEach((p,index)=>{
+  const card=document.createElement("div");
+  card.className="product";
+
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+
+  if(p.images&&p.images.length){
+   const img=document.createElement("img");
+   img.className="product-main-image";
+   img.src=p.images[0];
+   img.alt=p.name;
+   img.onclick=()=>openImage(img.src);
+   card.append(img);
+  }else{
+   card.append(placeholder());
+  }
+
+  const info=document.createElement("p");
+  info.className="small";
+  info.textContent="SKU: "+(p.sku||"–")+" | "+(p.category||"")+" | "+(p.price||"–")+" € | "+(p.pv||"–")+" PV";
+
+  const shopInfo=document.createElement("p");
+  shopInfo.textContent="Shops: "+(p.shops||[]).map(id=>shopDefinitions.find(s=>s.id===id)?.name||id).join(", ");
+
+  const state=document.createElement("p");
+  state.className="status";
+  state.textContent=(p.status||"Entwurf")+" | "+(p.published?"Zur Veröffentlichung freigegeben":"Nicht freigegeben");
+
+  const gallery=document.createElement("div");
+  gallery.className="gallery";
+
+  (p.images||[]).forEach((src,imageIndex)=>{
+   const item=document.createElement("div");
+   item.className="gallery-item";
+   const img=document.createElement("img");
+   img.src=src;
+   img.onclick=()=>openImage(src);
+
+   const main=document.createElement("button");
+   main.textContent=imageIndex===0?"Hauptbild":"Als Hauptbild";
+   main.onclick=()=>{
+    const moved=p.images.splice(imageIndex,1)[0];
+    p.images.unshift(moved);
+    saveAllProducts();
+    showProducts();
+   };
+
+   const up=document.createElement("button");
+   up.className="secondary";
+   up.textContent="Nach oben";
+   up.disabled=imageIndex===0;
+   up.onclick=()=>{
+    [p.images[imageIndex-1],p.images[imageIndex]]=[p.images[imageIndex],p.images[imageIndex-1]];
+    saveAllProducts();
+    showProducts();
+   };
+
+   const del=document.createElement("button");
+   del.className="danger";
+   del.textContent="Bild löschen";
+   del.onclick=()=>{
+    p.images.splice(imageIndex,1);
+    saveAllProducts();
+    showProducts();
+   };
+
+   item.append(img,main,up,del);
+   gallery.append(item);
   });
-}
 
-function showImagePreview() {
-  const area = document.getElementById("imagePreview");
-  area.innerHTML = "";
+  const edit=document.createElement("button");
+  edit.textContent="Bearbeiten";
+  edit.onclick=()=>editProduct(index);
 
-  selectedImages.forEach((src, index) => {
-    const div = document.createElement("div");
-    div.className = "gallery-item";
-
-    const img = document.createElement("img");
-    img.src = src;
-    img.onclick = () => openImage(src);
-
-    const label = document.createElement("p");
-    label.className = "small";
-    label.textContent = index === 0 ? "Hauptbild" : "Bild " + (index + 1);
-
-    const remove = document.createElement("button");
-    remove.className = "danger";
-    remove.textContent = "Entfernen";
-    remove.onclick = () => {
-      selectedImages.splice(index, 1);
-      showImagePreview();
-    };
-
-    div.append(img, label, remove);
-    area.append(div);
-  });
-}
-
-function saveProducts() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-}
-
-document.getElementById("productForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  const editIndex = Number(document.getElementById("editIndex").value);
-  const oldProduct = editIndex >= 0 ? products[editIndex] : null;
-
-  const product = {
-    name: value("name"),
-    sku: value("sku"),
-    category: value("category"),
-    subcategory: value("subcategory"),
-    description: value("description"),
-    price: value("price"),
-    pv: value("pv"),
-    weight: value("weight"),
-    stock: value("stock"),
-    availability: value("availability"),
-    status: value("status"),
-    published: document.getElementById("published").checked,
-    images: imageInput.files.length ? selectedImages : (oldProduct ? oldProduct.images || [] : selectedImages),
-    youtube: value("youtube"),
-    countries: Array.from(document.getElementById("countries").selectedOptions).map(o => o.value),
-    shippingCountries: value("shippingCountries"),
-    shippingMethod: value("shippingMethod"),
-    shippingCost: value("shippingCost"),
-    freeShipping: value("freeShipping"),
-    deliveryTime: value("deliveryTime"),
-    shippingStatus: value("shippingStatus"),
-    tracking: value("tracking")
+  const delProduct=document.createElement("button");
+  delProduct.className="danger";
+  delProduct.textContent="Produkt löschen";
+  delProduct.onclick=()=>{
+   if(confirm("Produkt wirklich löschen?")){
+    products.splice(index,1);
+    saveAllProducts();
+    showProducts();
+   }
   };
 
-  try {
-    if (editIndex >= 0) {
-      products[editIndex] = product;
-    } else {
-      products.push(product);
-    }
-
-    saveProducts();
-    resetForm();
-    showProducts();
-    alert("Produkt wurde gespeichert.");
-  } catch (error) {
-    alert("Speichern nicht möglich. Eventuell ist der Browser-Speicher voll.");
-  }
-});
-
-function value(id) {
-  return document.getElementById(id).value;
+  card.append(title,info,shopInfo,state,gallery,edit,delProduct);
+  area.append(card);
+ });
 }
 
-function showProducts() {
-  const list = document.getElementById("productList");
-  list.innerHTML = "";
+function editProduct(index){
+ const p=products[index];
+ const fields=[
+ "name","sku","category","subcategory","description","price","pv",
+ "weight","stock","availability","status","youtube",
+ "shippingCountries","shippingMethod","shippingCost",
+ "freeShipping","deliveryTime","shippingStatus","tracking"
+ ];
 
-  if (products.length === 0) {
-    list.textContent = "Noch keine Produkte angelegt.";
-    return;
-  }
+ fields.forEach(id=>{
+  document.getElementById(id).value=p[id]??"";
+ });
 
-  products.forEach((p, index) => {
-    const item = document.createElement("div");
-    item.className = "product";
+ ["market","fan","partner"].forEach(id=>{
+  document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1)).checked=(p.shops||[]).includes(id);
+ });
 
-    const title = document.createElement("h3");
-    title.textContent = p.name;
+ document.getElementById("published").checked=!!p.published;
 
-    const image = document.createElement("img");
-    image.src = p.images && p.images.length ? p.images[0] : "";
-    image.alt = p.name;
-    image.onclick = () => openImage(image.src);
-    if (!image.src) image.style.display = "none";
+ Array.from(document.getElementById("countries").options).forEach(option=>{
+  option.selected=(p.countries||[]).includes(option.value);
+ });
 
-    const details = document.createElement("p");
-    details.className = "small";
-    details.textContent =
-      "Artikelnummer: " + (p.sku || "–") +
-      " | Kategorie: " + p.category +
-      " | Preis: " + (p.price || "–") + " €" +
-      " | PV: " + (p.pv || "–");
+ selectedImages=[...(p.images||[])];
+ document.getElementById("images").value="";
+ showImagePreview();
 
-    const status = document.createElement("p");
-    status.className = "status";
-    status.textContent =
-      "Status: " + p.status +
-      " | " + (p.published ? "Im MARKET freigegeben" : "Nicht veröffentlicht");
-
-    const gallery = document.createElement("div");
-    gallery.className = "gallery";
-
-    (p.images || []).forEach((src, imageIndex) => {
-      const thumb = document.createElement("div");
-      thumb.className = "gallery-item";
-
-      const pic = document.createElement("img");
-      pic.src = src;
-      pic.onclick = () => openImage(src);
-
-      const main = document.createElement("button");
-      main.textContent = imageIndex === 0 ? "Hauptbild" : "Als Hauptbild";
-      main.onclick = () => {
-        const moved = p.images.splice(imageIndex, 1)[0];
-        p.images.unshift(moved);
-        saveProducts();
-        showProducts();
-      };
-
-      const remove = document.createElement("button");
-      remove.className = "danger";
-      remove.textContent = "Bild löschen";
-      remove.onclick = () => {
-        p.images.splice(imageIndex, 1);
-        saveProducts();
-        showProducts();
-      };
-
-      thumb.append(pic, main, remove);
-      gallery.append(thumb);
-    });
-
-    const edit = document.createElement("button");
-    edit.textContent = "Bearbeiten";
-    edit.onclick = () => editProduct(index);
-
-    const remove = document.createElement("button");
-    remove.className = "danger";
-    remove.textContent = "Produkt löschen";
-    remove.onclick = () => deleteProduct(index);
-
-    item.append(title, image, details, status, gallery, edit, remove);
-    list.append(item);
-  });
+ document.getElementById("editIndex").value=index;
+ document.getElementById("saveButton").textContent="Änderungen speichern";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function editProduct(index) {
-  const p = products[index];
-
-  const fields = [
-    "name","sku","category","subcategory","description","price","pv",
-    "weight","stock","availability","status","youtube",
-    "shippingCountries","shippingMethod","shippingCost",
-    "freeShipping","deliveryTime","shippingStatus","tracking"
-  ];
-
-  fields.forEach(id => {
-    document.getElementById(id).value = p[id] || "";
-  });
-
-  document.getElementById("published").checked = !!p.published;
-
-  Array.from(document.getElementById("countries").options).forEach(option => {
-    option.selected = (p.countries || []).includes(option.value);
-  });
-
-  selectedImages = p.images ? [...p.images] : [];
-  imageInput.value = "";
-  showImagePreview();
-
-  document.getElementById("editIndex").value = index;
-  document.getElementById("saveButton").textContent = "Änderungen speichern";
-
-  window.scrollTo({top: 0, behavior: "smooth"});
+function resetForm(){
+ document.getElementById("productForm").reset();
+ document.getElementById("editIndex").value="-1";
+ document.getElementById("saveButton").textContent="Produkt speichern";
+ selectedImages=[];
+ document.getElementById("images").value="";
+ showImagePreview();
 }
 
-function deleteProduct(index) {
-  if (confirm("Produkt wirklich löschen?")) {
-    products.splice(index, 1);
-    saveProducts();
-    showProducts();
-  }
+function openImage(src){
+ document.getElementById("modalImage").src=src;
+ document.getElementById("imageModal").style.display="flex";
 }
 
-function resetForm() {
-  document.getElementById("productForm").reset();
-  document.getElementById("editIndex").value = -1;
-  document.getElementById("saveButton").textContent = "Produkt speichern";
-  selectedImages = [];
-  imageInput.value = "";
-  showImagePreview();
+function closeImage(){
+ document.getElementById("imageModal").style.display="none";
 }
 
-function openImage(src) {
-  if (!src) return;
-  document.getElementById("modalImage").src = src;
-  document.getElementById("imageModal").style.display = "flex";
-}
-
-function closeImage() {
-  document.getElementById("imageModal").style.display = "none";
-}
-
+renderShopControls();
 showProducts();
 </script>
-
 </body>
 </html>

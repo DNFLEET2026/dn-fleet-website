@@ -13,30 +13,34 @@ h1,h2,h3{color:#d6ad45}
 h1{font-size:28px}
 .section{border-top:1px solid #80672f;margin-top:26px;padding-top:18px}
 label{display:block;margin-top:13px;font-weight:bold}
-input,textarea,select{width:100%;padding:12px;margin-top:6px;border:1px solid #d6ad45;border-radius:7px;background:#07182b;color:white}
-textarea{min-height:85px}
-input[type=checkbox]{width:auto;margin-right:8px}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;padding:12px;margin-top:6px;border:1px solid #d6ad45;border-radius:7px;background:#07182b;color:white}
+textarea{min-height:90px}
+input[type=file]{display:block;margin-top:8px;max-width:100%}
+input[type=checkbox]{width:auto;margin-right:8px;accent-color:#d6ad45}
 button{padding:11px 16px;margin:7px 5px 7px 0;border:0;border-radius:7px;background:#d6ad45;color:#07182b;font-weight:bold;cursor:pointer}
 button.secondary{background:#244765;color:white;border:1px solid #d6ad45}
 button.danger{background:#a83232;color:white}
+button:disabled{opacity:.4;cursor:not-allowed}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
 .shop-card,.product{background:#0b2035;border:1px solid #d6ad45;border-radius:10px;padding:16px;margin-top:12px}
 .shop-card h3{margin-top:0}
-.status{color:#e4c36c;font-weight:bold}
-.small{font-size:13px;color:#e4c36c}
 .switchline{display:flex;align-items:center;gap:9px;margin-top:12px}
-.switchline input{width:auto;margin:0;transform:scale(1.2)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;margin-top:12px}
-.gallery-item{border:1px solid #d6ad45;border-radius:8px;padding:6px}
-.gallery-item img{width:100%;height:90px;object-fit:contain;background:#fff;border-radius:5px;cursor:pointer}
-.gallery-item button{width:100%;font-size:11px;padding:6px 3px}
-.product-main-image{width:100%;max-width:220px;height:150px;object-fit:contain;background:#fff;border-radius:8px}
+.switchline input{margin:0;transform:scale(1.2)}
+.small{font-size:13px;color:#e4c36c}
+.status{color:#e4c36c;font-weight:bold}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px;margin-top:12px}
+.gallery-item{border:1px solid #d6ad45;border-radius:8px;padding:6px;min-width:0}
+.gallery-item img{width:100%;height:95px;object-fit:contain;background:#fff;border-radius:5px;cursor:pointer}
+.gallery-item button{width:100%;font-size:11px;padding:7px 3px;margin:3px 0}
+.product-main-image{width:100%;max-width:220px;height:150px;object-fit:contain;background:#fff;border-radius:8px;cursor:pointer}
 .placeholder{width:100%;max-width:220px;height:150px;border:1px solid #d6ad45;border-radius:8px;background:#07182b;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#d6ad45;font-weight:bold}
+.placeholder span:first-child{font-size:40px}
+.notice{background:#243d53;border-left:4px solid #d6ad45;padding:12px;border-radius:5px;margin-top:15px}
 #imageModal{display:none;position:fixed;inset:0;background:#000e;z-index:10;align-items:center;justify-content:center;padding:20px}
 #imageModal img{max-width:90%;max-height:82vh;object-fit:contain}
 #imageModal button{position:absolute;right:20px;top:15px}
-.notice{background:#243d53;border-left:4px solid #d6ad45;padding:12px;border-radius:5px;margin-top:15px}
+.empty{padding:15px;background:#0b2035;border-radius:8px}
 @media(max-width:600px){body{padding:8px}.container{padding:14px}h1{font-size:23px}}
 </style>
 </head>
@@ -47,8 +51,7 @@ button.danger{background:#a83232;color:white}
 <p>Die zentrale Kapitänsbrücke für alle drei DN FLEET Shops.</p>
 
 <div class="notice">
-<strong>Hinweis:</strong> Diese Version ist ein Verwaltungsprototyp.
-Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeichert.
+<strong>Prototyp:</strong> Produkte und Einstellungen werden vorerst nur lokal in diesem Browser gespeichert. Für einen echten gemeinsamen Shopbetrieb benötigen wir später eine zentrale Datenbank und geschützte Administratorzugänge.
 </div>
 
 <div class="section">
@@ -58,7 +61,7 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 </div>
 
 <div class="section">
-<h2>2. Neues Produkt anlegen</h2>
+<h2>2. Neues Produkt anlegen / bearbeiten</h2>
 <form id="productForm">
 
 <label>Produktname *</label>
@@ -69,9 +72,9 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 
 <label>In welchen Shops soll das Produkt erscheinen?</label>
 <div class="shop-card">
-<label class="switchline"><input type="checkbox" id="shopMarket" value="market"> DN FLEET MARKET</label>
-<label class="switchline"><input type="checkbox" id="shopFan" value="fan"> DN FLEET FAN-SHOP</label>
-<label class="switchline"><input type="checkbox" id="shopPartner" value="partner"> DN FLEET PARTNER-SHOP</label>
+<label class="switchline"><input type="checkbox" id="shopMarket"> DN FLEET MARKET</label>
+<label class="switchline"><input type="checkbox" id="shopFan"> DN FLEET FAN-SHOP</label>
+<label class="switchline"><input type="checkbox" id="shopPartner"> DN FLEET PARTNER-SHOP</label>
 </div>
 
 <div class="grid">
@@ -133,14 +136,14 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 
 <label class="switchline">
 <input type="checkbox" id="published">
- Produkt zur Veröffentlichung freigeben
+ Zur Veröffentlichung freigeben
 </label>
 
 <div class="section">
 <h2>3. Produktbilder</h2>
 <p>Ein Hauptbild und bis zu acht zusätzliche Bilder.</p>
-<p class="small">Das erste Bild ist zunächst das Hauptbild. Du kannst die Reihenfolge später ändern.</p>
-<label>Bilder auswählen</label>
+<p class="small">Das erste Bild ist das Hauptbild. Bei der Bearbeitung bleiben vorhandene Bilder erhalten. Neue Bilder werden hinzugefügt.</p>
+<label>Bilder hinzufügen</label>
 <input id="images" type="file" accept="image/*" multiple>
 <div id="imagePreview" class="gallery"></div>
 </div>
@@ -154,7 +157,7 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 <div class="section">
 <h2>5. Länderzuordnung</h2>
 <label>Verfügbare Länder (Mehrfachauswahl mit Strg)</label>
-<select id="countries" multiple size="5">
+<select id="countries" multiple size="6">
 <option value="DE">Deutschland</option>
 <option value="AT">Österreich</option>
 <option value="CH">Schweiz</option>
@@ -206,7 +209,7 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 
 <input type="hidden" id="editIndex" value="-1">
 <button type="submit" id="saveButton">Produkt speichern</button>
-<button type="button" class="secondary" onclick="resetForm()">Formular zurücksetzen</button>
+<button type="button" class="secondary" id="resetButton">Formular zurücksetzen</button>
 </form>
 </div>
 
@@ -235,11 +238,13 @@ Die Einstellungen und Produkte werden zunächst lokal in diesem Browser gespeich
 </div>
 
 <div id="imageModal" onclick="closeImage()">
-<button>Schließen ✕</button>
+<button type="button">Schließen ✕</button>
 <img id="modalImage" alt="Große Produktvorschau">
 </div>
 
 <script>
+"use strict";
+
 const PRODUCT_KEY = "dnFleetProductsV3";
 const SHOP_KEY = "dnFleetShopSettingsV3";
 
@@ -249,16 +254,37 @@ const shopDefinitions = [
  {id:"partner",name:"DN FLEET PARTNER-SHOP",description:"Interne Werbemittel für Geschäftspartner"}
 ];
 
-let products = JSON.parse(localStorage.getItem(PRODUCT_KEY) || "[]");
-let shopSettings = JSON.parse(localStorage.getItem(SHOP_KEY) || '{"market":true,"fan":true,"partner":false}');
+let products = readStorage(PRODUCT_KEY,[]);
+let shopSettings = readStorage(SHOP_KEY,{market:true,fan:true,partner:false});
 let selectedImages = [];
 
+function readStorage(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){
+  console.error("Speicher konnte nicht gelesen werden:",error);
+  return fallback;
+ }
+}
+
+function saveStorage(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(error){
+  alert("Speichern nicht möglich. Möglicherweise ist der Browser-Speicher voll. Bitte die Bildmenge oder Bildgröße reduzieren.");
+  console.error(error);
+  return false;
+ }
+}
+
 function saveAllProducts(){
- localStorage.setItem(PRODUCT_KEY,JSON.stringify(products));
+ return saveStorage(PRODUCT_KEY,products);
 }
 
 function saveShopSettings(){
- localStorage.setItem(SHOP_KEY,JSON.stringify(shopSettings));
+ saveStorage(SHOP_KEY,shopSettings);
 }
 
 function renderShopControls(){
@@ -286,9 +312,15 @@ function renderShopControls(){
   text.textContent=toggle.checked?"Shop aktiviert":"Shop deaktiviert";
 
   toggle.addEventListener("change",()=>{
+   const previous=shopSettings[shop.id];
    shopSettings[shop.id]=toggle.checked;
+   if(!saveStorage(SHOP_KEY,shopSettings)){
+    shopSettings[shop.id]=previous;
+    toggle.checked=previous;
+    text.textContent=previous?"Shop aktiviert":"Shop deaktiviert";
+    return;
+   }
    text.textContent=toggle.checked?"Shop aktiviert":"Shop deaktiviert";
-   saveShopSettings();
   });
 
   line.append(toggle,text);
@@ -300,61 +332,118 @@ function renderShopControls(){
 function resizeImage(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
+
   reader.onload=()=>{
    const img=new Image();
+
    img.onload=()=>{
-    const max=1200;
+    const max=1000;
     const scale=Math.min(1,max/Math.max(img.width,img.height));
     const canvas=document.createElement("canvas");
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",0.78));
+    canvas.width=Math.max(1,Math.round(img.width*scale));
+    canvas.height=Math.max(1,Math.round(img.height*scale));
+
+    const context=canvas.getContext("2d");
+    context.drawImage(img,0,0,canvas.width,canvas.height);
+
+    resolve(canvas.toDataURL("image/jpeg",0.72));
    };
-   img.onerror=reject;
+
+   img.onerror=()=>reject(new Error("Bild konnte nicht gelesen werden."));
    img.src=reader.result;
   };
-  reader.onerror=reject;
+
+  reader.onerror=()=>reject(new Error("Datei konnte nicht gelesen werden."));
   reader.readAsDataURL(file);
  });
 }
 
 document.getElementById("images").addEventListener("change",async function(){
  const files=Array.from(this.files);
- if(files.length>9){
-  alert("Bitte höchstens 9 Bilder auswählen.");
+ const remaining=9-selectedImages.length;
+
+ if(files.length>remaining){
+  alert("Es können insgesamt höchstens 9 Produktbilder gespeichert werden. Noch freie Plätze: "+remaining);
   this.value="";
   return;
  }
- selectedImages=[];
- for(const file of files){
-  if(file.type.startsWith("image/")){
-   selectedImages.push(await resizeImage(file));
+
+ try{
+  for(const file of files){
+   if(!file.type.startsWith("image/")) continue;
+   const imageData=await resizeImage(file);
+   selectedImages.push(imageData);
   }
+  showImagePreview();
+ }catch(error){
+  alert("Ein Bild konnte nicht verarbeitet werden.");
+  console.error(error);
  }
- showImagePreview();
+
+ this.value="";
 });
 
 function showImagePreview(){
  const area=document.getElementById("imagePreview");
  area.innerHTML="";
+
+ if(selectedImages.length===0){
+  const note=document.createElement("p");
+  note.className="small";
+  note.textContent="Noch keine Bilder ausgewählt. Das DN FLEET Logo wird als Ersatzbild angezeigt.";
+  area.append(note);
+  return;
+ }
+
  selectedImages.forEach((src,index)=>{
   const card=document.createElement("div");
   card.className="gallery-item";
+
   const img=document.createElement("img");
   img.src=src;
+  img.alt="Produktbild "+(index+1);
   img.onclick=()=>openImage(src);
+
   const label=document.createElement("p");
   label.className="small";
-  label.textContent=index===0?"Hauptbild":"Bild "+(index+1);
+  label.textContent=index===0?"Hauptbild":"Zusatzbild "+index;
+
+  const main=document.createElement("button");
+  main.textContent=index===0?"Hauptbild":"Als Hauptbild";
+  main.disabled=index===0;
+  main.onclick=()=>{
+   const chosen=selectedImages.splice(index,1)[0];
+   selectedImages.unshift(chosen);
+   showImagePreview();
+  };
+
+  const up=document.createElement("button");
+  up.className="secondary";
+  up.textContent="Nach oben";
+  up.disabled=index===0;
+  up.onclick=()=>{
+   [selectedImages[index-1],selectedImages[index]]=[selectedImages[index],selectedImages[index-1]];
+   showImagePreview();
+  };
+
+  const down=document.createElement("button");
+  down.className="secondary";
+  down.textContent="Nach unten";
+  down.disabled=index===selectedImages.length-1;
+  down.onclick=()=>{
+   [selectedImages[index+1],selectedImages[index]]=[selectedImages[index],selectedImages[index+1]];
+   showImagePreview();
+  };
+
   const remove=document.createElement("button");
   remove.className="danger";
-  remove.textContent="Entfernen";
+  remove.textContent="Bild löschen";
   remove.onclick=()=>{
    selectedImages.splice(index,1);
    showImagePreview();
   };
-  card.append(img,label,remove);
+
+  card.append(img,label,main,up,down,remove);
   area.append(card);
  });
 }
@@ -364,22 +453,23 @@ function getValue(id){
 }
 
 function selectedShops(){
- return ["market","fan","partner"].filter(id=>document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1)).checked);
+ return ["market","fan","partner"].filter(id=>
+  document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1)).checked
+ );
 }
 
-document.getElementById("productForm").addEventListener("submit",function(event){
- event.preventDefault();
+function selectedCountries(){
+ return Array.from(document.getElementById("countries").selectedOptions).map(option=>option.value);
+}
 
- const index=Number(getValue("editIndex"));
- const old=index>=0?products[index]:null;
-
- const product={
-  name:getValue("name"),
-  sku:getValue("sku"),
+function readFormProduct(){
+ return {
+  name:getValue("name").trim(),
+  sku:getValue("sku").trim(),
   shops:selectedShops(),
   category:getValue("category"),
-  subcategory:getValue("subcategory"),
-  description:getValue("description"),
+  subcategory:getValue("subcategory").trim(),
+  description:getValue("description").trim(),
   price:getValue("price"),
   pv:getValue("pv"),
   weight:getValue("weight"),
@@ -387,45 +477,63 @@ document.getElementById("productForm").addEventListener("submit",function(event)
   availability:getValue("availability"),
   status:getValue("status"),
   published:document.getElementById("published").checked,
-  images:document.getElementById("images").files.length?selectedImages:(old?old.images||[]:selectedImages),
-  youtube:getValue("youtube"),
-  countries:Array.from(document.getElementById("countries").selectedOptions).map(o=>o.value),
-  shippingCountries:getValue("shippingCountries"),
+  images:[...selectedImages],
+  youtube:getValue("youtube").trim(),
+  countries:selectedCountries(),
+  shippingCountries:getValue("shippingCountries").trim(),
   shippingMethod:getValue("shippingMethod"),
   shippingCost:getValue("shippingCost"),
   freeShipping:getValue("freeShipping"),
-  deliveryTime:getValue("deliveryTime"),
+  deliveryTime:getValue("deliveryTime").trim(),
   shippingStatus:getValue("shippingStatus"),
-  tracking:getValue("tracking")
+  tracking:getValue("tracking").trim()
  };
+}
 
- if(!product.shops.length){
+document.getElementById("productForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const product=readFormProduct();
+ const index=Number(getValue("editIndex"));
+
+ if(!product.name){
+  alert("Bitte einen Produktnamen eingeben.");
+  return;
+ }
+
+ if(product.shops.length===0){
   alert("Bitte mindestens einen Shop auswählen.");
   return;
  }
 
- try{
-  if(index>=0) products[index]=product;
-  else products.push(product);
-  saveAllProducts();
-  resetForm();
-  showProducts();
-  alert("Produkt wurde gespeichert.");
- }catch(error){
-  alert("Speichern nicht möglich. Der Browser-Speicher könnte voll sein.");
+ const updatedProducts=[...products];
+
+ if(Number.isInteger(index)&&index>=0&&index<updatedProducts.length){
+  updatedProducts[index]=product;
+ }else{
+  updatedProducts.push(product);
  }
+
+ if(!saveStorage(PRODUCT_KEY,updatedProducts)) return;
+
+ products=updatedProducts;
+ resetForm();
+ showProducts();
+ alert("Produkt wurde gespeichert.");
 });
 
-function placeholder(){
+function makePlaceholder(){
  const box=document.createElement("div");
  box.className="placeholder";
- const emblem=document.createElement("div");
- emblem.textContent="⚓";
- emblem.style.fontSize="38px";
- const name=document.createElement("div");
- name.textContent="DN FLEET";
- name.style.letterSpacing="3px";
- box.append(emblem,name);
+
+ const anchor=document.createElement("span");
+ anchor.textContent="⚓";
+
+ const brand=document.createElement("span");
+ brand.textContent="DN FLEET";
+ brand.style.letterSpacing="3px";
+
+ box.append(anchor,brand);
  return box;
 }
 
@@ -434,7 +542,10 @@ function showProducts(){
  area.innerHTML="";
 
  if(!products.length){
-  area.textContent="Noch keine Produkte angelegt.";
+  const empty=document.createElement("p");
+  empty.className="empty";
+  empty.textContent="Noch keine Produkte angelegt.";
+  area.append(empty);
   return;
  }
 
@@ -443,25 +554,29 @@ function showProducts(){
   card.className="product";
 
   const title=document.createElement("h3");
-  title.textContent=p.name;
+  title.textContent=p.name||"Unbenanntes Produkt";
 
-  if(p.images&&p.images.length){
+  const images=Array.isArray(p.images)?p.images:[];
+  if(images.length>0&&images[0]){
    const img=document.createElement("img");
    img.className="product-main-image";
-   img.src=p.images[0];
-   img.alt=p.name;
+   img.src=images[0];
+   img.alt=p.name||"Produktbild";
    img.onclick=()=>openImage(img.src);
    card.append(img);
   }else{
-   card.append(placeholder());
+   card.append(makePlaceholder());
   }
 
   const info=document.createElement("p");
   info.className="small";
-  info.textContent="SKU: "+(p.sku||"–")+" | "+(p.category||"")+" | "+(p.price||"–")+" € | "+(p.pv||"–")+" PV";
+  info.textContent="SKU: "+(p.sku||"–")+" | "+(p.category||"–")+" | "+(p.price?p.price+" €":"Preis offen")+" | "+(p.pv||"–")+" PV";
 
   const shopInfo=document.createElement("p");
-  shopInfo.textContent="Shops: "+(p.shops||[]).map(id=>shopDefinitions.find(s=>s.id===id)?.name||id).join(", ");
+  shopInfo.textContent="Shops: "+(p.shops||[]).map(id=>{
+   const shop=shopDefinitions.find(item=>item.id===id);
+   return shop?shop.name:id;
+  }).join(", ");
 
   const state=document.createElement("p");
   state.className="status";
@@ -470,42 +585,57 @@ function showProducts(){
   const gallery=document.createElement("div");
   gallery.className="gallery";
 
-  (p.images||[]).forEach((src,imageIndex)=>{
+  images.forEach((src,imageIndex)=>{
    const item=document.createElement("div");
    item.className="gallery-item";
+
    const img=document.createElement("img");
    img.src=src;
+   img.alt="Produktbild "+(imageIndex+1);
    img.onclick=()=>openImage(src);
 
    const main=document.createElement("button");
    main.textContent=imageIndex===0?"Hauptbild":"Als Hauptbild";
+   main.disabled=imageIndex===0;
    main.onclick=()=>{
-    const moved=p.images.splice(imageIndex,1)[0];
-    p.images.unshift(moved);
-    saveAllProducts();
-    showProducts();
+    const updated=[...products];
+    const updatedImages=[...images];
+    const chosen=updatedImages.splice(imageIndex,1)[0];
+    updatedImages.unshift(chosen);
+    updated[index]={...p,images:updatedImages};
+    if(saveStorage(PRODUCT_KEY,updated)){
+     products=updated;
+     showProducts();
+    }
    };
 
    const up=document.createElement("button");
    up.className="secondary";
    up.textContent="Nach oben";
    up.disabled=imageIndex===0;
-   up.onclick=()=>{
-    [p.images[imageIndex-1],p.images[imageIndex]]=[p.images[imageIndex],p.images[imageIndex-1]];
-    saveAllProducts();
-    showProducts();
+   up.onclick=()=>moveProductImage(index,imageIndex,-1);
+
+   const down=document.createElement("button");
+   down.className="secondary";
+   down.textContent="Nach unten";
+   down.disabled=imageIndex===images.length-1;
+   down.onclick=()=>moveProductImage(index,imageIndex,1);
+
+   const remove=document.createElement("button");
+   remove.className="danger";
+   remove.textContent="Bild löschen";
+   remove.onclick=()=>{
+    const updated=[...products];
+    const updatedImages=[...images];
+    updatedImages.splice(imageIndex,1);
+    updated[index]={...p,images:updatedImages};
+    if(saveStorage(PRODUCT_KEY,updated)){
+     products=updated;
+     showProducts();
+    }
    };
 
-   const del=document.createElement("button");
-   del.className="danger";
-   del.textContent="Bild löschen";
-   del.onclick=()=>{
-    p.images.splice(imageIndex,1);
-    saveAllProducts();
-    showProducts();
-   };
-
-   item.append(img,main,up,del);
+   item.append(img,main,up,down,remove);
    gallery.append(item);
   });
 
@@ -513,37 +643,66 @@ function showProducts(){
   edit.textContent="Bearbeiten";
   edit.onclick=()=>editProduct(index);
 
-  const delProduct=document.createElement("button");
-  delProduct.className="danger";
-  delProduct.textContent="Produkt löschen";
-  delProduct.onclick=()=>{
-   if(confirm("Produkt wirklich löschen?")){
-    products.splice(index,1);
-    saveAllProducts();
+  const removeProduct=document.createElement("button");
+  removeProduct.className="danger";
+  removeProduct.textContent="Produkt löschen";
+  removeProduct.onclick=()=>{
+   if(!confirm("Produkt wirklich löschen?")) return;
+   const updated=[...products];
+   updated.splice(index,1);
+   if(saveStorage(PRODUCT_KEY,updated)){
+    products=updated;
     showProducts();
    }
   };
 
-  card.append(title,info,shopInfo,state,gallery,edit,delProduct);
+  card.append(title,info,shopInfo,state);
+  if(images.length>0) card.append(gallery);
+  card.append(edit,removeProduct);
   area.append(card);
  });
 }
 
+function moveProductImage(productIndex,imageIndex,direction){
+ const updated=[...products];
+ const p={...updated[productIndex]};
+ const images=[...(p.images||[])];
+ const newIndex=imageIndex+direction;
+
+ if(newIndex<0||newIndex>=images.length) return;
+
+ [images[imageIndex],images[newIndex]]=[images[newIndex],images[imageIndex]];
+ p.images=images;
+ updated[productIndex]=p;
+
+ if(saveStorage(PRODUCT_KEY,updated)){
+  products=updated;
+  showProducts();
+ }
+}
+
 function editProduct(index){
  const p=products[index];
+ if(!p){
+  alert("Produkt wurde nicht gefunden.");
+  return;
+ }
+
  const fields=[
- "name","sku","category","subcategory","description","price","pv",
- "weight","stock","availability","status","youtube",
- "shippingCountries","shippingMethod","shippingCost",
- "freeShipping","deliveryTime","shippingStatus","tracking"
+  "name","sku","category","subcategory","description","price","pv",
+  "weight","stock","availability","status","youtube",
+  "shippingCountries","shippingMethod","shippingCost",
+  "freeShipping","deliveryTime","shippingStatus","tracking"
  ];
 
  fields.forEach(id=>{
-  document.getElementById(id).value=p[id]??"";
+  const element=document.getElementById(id);
+  if(element) element.value=p[id]??"";
  });
 
  ["market","fan","partner"].forEach(id=>{
-  document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1)).checked=(p.shops||[]).includes(id);
+  const element=document.getElementById("shop"+id.charAt(0).toUpperCase()+id.slice(1));
+  element.checked=(p.shops||[]).includes(id);
  });
 
  document.getElementById("published").checked=!!p.published;
@@ -552,13 +711,14 @@ function editProduct(index){
   option.selected=(p.countries||[]).includes(option.value);
  });
 
- selectedImages=[...(p.images||[])];
+ selectedImages=Array.isArray(p.images)?[...p.images]:[];
  document.getElementById("images").value="";
+ document.getElementById("editIndex").value=String(index);
+ document.getElementById("saveButton").textContent="Änderungen speichern";
+
  showImagePreview();
 
- document.getElementById("editIndex").value=index;
- document.getElementById("saveButton").textContent="Änderungen speichern";
- window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("productForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function resetForm(){
@@ -570,16 +730,25 @@ function resetForm(){
  showImagePreview();
 }
 
+document.getElementById("resetButton").addEventListener("click",resetForm);
+
 function openImage(src){
+ if(!src) return;
  document.getElementById("modalImage").src=src;
  document.getElementById("imageModal").style.display="flex";
 }
 
 function closeImage(){
  document.getElementById("imageModal").style.display="none";
+ document.getElementById("modalImage").src="";
 }
 
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") closeImage();
+});
+
 renderShopControls();
+showImagePreview();
 showProducts();
 </script>
 </body>

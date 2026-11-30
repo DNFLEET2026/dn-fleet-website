@@ -42,6 +42,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #imageModal button{position:absolute;right:20px;top:15px}
 .empty{padding:15px;background:#0b2035;border-radius:8px}
 @media(max-width:600px){body{padding:8px}.container{padding:14px}h1{font-size:23px}}
+
+/* DN FLEET Kapitänsbrücke – Navigations- und Dashboard-Erweiterung */
+.bridge-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.bridge-nav a{display:inline-block;padding:10px 13px;border:1px solid #d6ad45;border-radius:8px;background:#0b2035;color:#f5d477;text-decoration:none;font-weight:bold;font-size:14px}
+.bridge-nav a:hover{background:#d6ad45;color:#07182b}
+.bridge-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.bridge-tile{background:#0b2035;border:1px solid #80672f;border-radius:10px;padding:15px}
+.bridge-tile strong{display:block;color:#d6ad45;font-size:16px;margin-bottom:6px}
+.bridge-tile span{font-size:13px;color:#e4c36c}
+.bridge-intro{font-size:14px;color:#e9edf2}
+.section[id]{scroll-margin-top:16px}
+
 </style>
 </head>
 <body>
@@ -54,13 +66,37 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <strong>Prototyp:</strong> Produkte und Einstellungen werden vorerst nur lokal in diesem Browser gespeichert. Für einen echten gemeinsamen Shopbetrieb benötigen wir später eine zentrale Datenbank und geschützte Administratorzugänge.
 </div>
 
-<div class="section">
+<div class="section" id="kapitaensbruecke">
+<h2>⚓ Kapitänsbrücke – Admin-Zentrale</h2>
+<p class="bridge-intro">Willkommen an Bord! Von hier aus erreichst du die wichtigsten Verwaltungsbereiche von DN FLEET.</p>
+<nav class="bridge-nav" aria-label="Admin-Navigation">
+<a href="#kapitaensbruecke">Übersicht</a>
+<a href="#shop-steuerung">Shops</a>
+<a href="#produktverwaltung">Produkte</a>
+<a href="#bestellungen">Bestellungen</a>
+<a href="#partnerverwaltung">Partner</a>
+<a href="#rotor">Rotor</a>
+<a href="#design-sound">Design & Sounds</a>
+<a href="#print-shop">Print-Shop</a>
+<a href="#laender">Länder</a>
+<a href="#einstellungen">Einstellungen</a>
+</nav>
+<div class="bridge-dashboard">
+<div class="bridge-tile"><strong>Shops</strong><span>3 Shopbereiche verwalten</span></div>
+<div class="bridge-tile"><strong>Produkte</strong><span>Produkte, Bilder und Videos pflegen</span></div>
+<div class="bridge-tile"><strong>Partner & Rotor</strong><span>Für die spätere zentrale Verwaltung vorbereitet</span></div>
+<div class="bridge-tile"><strong>Design, Sounds & Print</strong><span>Neue Geschäftsbereiche geplant</span></div>
+</div>
+<div class="notice"><strong>Hinweis:</strong> Die neuen Navigationspunkte sind zunächst vorbereitete Bereiche. Partnerverwaltung, Rotor, Design- und Sound-Shop sowie Print-Shop werden in späteren Ausbauschritten mit echten Funktionen und Datenbankzugriff ergänzt.</div>
+</div>
+
+<div class="section" id="shop-steuerung">
 <h2>1. Shop-Steuerung</h2>
 <p>Hier kannst du die drei Shopbereiche vorläufig ein- und ausschalten.</p>
 <div id="shopControls" class="shop-grid"></div>
 </div>
 
-<div class="section">
+<div class="section" id="produktverwaltung">
 <h2>2. Neues Produkt anlegen / bearbeiten</h2>
 <form id="productForm">
 
@@ -139,7 +175,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
  Zur Veröffentlichung freigeben
 </label>
 
-<div class="section">
+<div class="section" id="produktbilder">
 <h2>3. Produktbilder</h2>
 <p>Ein Hauptbild und bis zu acht zusätzliche Bilder.</p>
 <p class="small">Das erste Bild ist das Hauptbild. Bei der Bearbeitung bleiben vorhandene Bilder erhalten. Neue Bilder werden hinzugefügt.</p>
@@ -148,13 +184,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <div id="imagePreview" class="gallery"></div>
 </div>
 
-<div class="section">
+<div class="section" id="produktvideo">
 <h2>4. Produktvideo</h2>
 <label>YouTube-Video-URL</label>
 <input id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=...">
 </div>
 
-<div class="section">
+<div class="section" id="laender">
 <h2>5. Länderzuordnung</h2>
 <label>Verfügbare Länder (Mehrfachauswahl mit Strg)</label>
 <select id="countries" multiple size="6">
@@ -167,7 +203,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </select>
 </div>
 
-<div class="section">
+<div class="section" id="versanddaten">
 <h2>6. Versanddaten</h2>
 <label>Versandziele</label>
 <input id="shippingCountries" placeholder="z. B. Deutschland, Österreich">
@@ -213,12 +249,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </form>
 </div>
 
-<div class="section">
+<div class="section" id="produktuebersicht">
 <h2>7. Produktübersicht</h2>
 <div id="productList"></div>
 </div>
 
-<div class="section">
+<div class="section" id="bestellungen">
 <h2>8. Bestell- und Umsatzverwaltung</h2>
 <p>Hier wird später die zentrale Bestell- und Umsatzübersicht eingebunden.</p>
 <div class="shop-grid">
@@ -233,6 +269,36 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <p class="small">Noch keine Bestellverwaltung verbunden.</p>
 </div>
 </div>
+</div>
+
+<div class="section" id="partnerverwaltung">
+<h2>9. Partnerverwaltung</h2>
+<p>Hier wird später die geschützte Verwaltung der Geschäftspartner mit Rollen, Freigaben und Länderzuordnung eingebunden.</p>
+<div class="notice">Noch nicht mit einer Benutzer- oder Partnerdatenbank verbunden.</div>
+</div>
+
+<div class="section" id="rotor">
+<h2>10. DN FLEET ROTOR</h2>
+<p>Hier werden später die monatliche Qualifikation, die Zufallsziehung am 28. um 20:00 Uhr, Zuteilungen und Provisionsabrechnungen verwaltet.</p>
+<div class="notice">Die Rotorregeln sind konzeptionell festgelegt. Eine produktive Ziehung wird hier noch nicht ausgeführt.</div>
+</div>
+
+<div class="section" id="design-sound">
+<h2>11. Design- und Sound-Shop</h2>
+<p>Hier sollen Designvorlagen und maritime Sounds hochgeladen, bepreist und für Geschäftspartner freigeschaltet werden.</p>
+<div class="notice">Geplant: Designvorlagen 2 € / 1 PV und Sounds 1 € / 1 Bonus-PV gemäß bisheriger Planung. Noch keine Kauf- oder Freischaltfunktion.</div>
+</div>
+
+<div class="section" id="print-shop">
+<h2>12. DN FLEET PRINT-SHOP</h2>
+<p>Hier werden später Drucker- und Etiketten-Empfehlungen mit Händlerlinks, DN-FLEET-Provisionen und Partner-Bonus-PV verwaltet.</p>
+<div class="notice">Geplant als Empfehlungs-Shop ohne eigenes Lager und ohne eigenen Versand.</div>
+</div>
+
+<div class="section" id="einstellungen">
+<h2>13. Systemeinstellungen</h2>
+<p>Hier werden später Administratorrollen, Länderfreigaben und zentrale Systemeinstellungen verwaltet.</p>
+<div class="notice">Noch keine produktiven Administratorrechte eingerichtet.</div>
 </div>
 
 </div>

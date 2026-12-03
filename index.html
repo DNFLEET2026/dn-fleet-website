@@ -4,249 +4,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DN FLEET MARKET – Entdecke Produkte, Angebote und Einkaufsmöglichkeiten bei Discount Network.">
 <title>DN FLEET – Discount Network</title>
 
 <style>
+:root {
+  --navy: #071729;
+  --navy2: #102c46;
+  --navy3: #183b59;
+  --gold: #d6ad45;
+  --gold-light: #f3d783;
+  --cream: #f5f0df;
+  --white: #ffffff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background: #071729;
-  color: #f5f0df;
+  background: var(--navy);
+  color: var(--cream);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
 }
 
 header {
-  background: #0b2037;
-  border-bottom: 2px solid #c9a44c;
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
+  background: linear-gradient(135deg, #0b2037, #102c46);
+  border-bottom: 2px solid var(--gold);
+  padding: 22px 5%;
+  text-align: center;
 }
 
 .logo {
-  color: #d7b45a;
-  font-size: 30px;
+  color: var(--gold-light);
+  font-size: 34px;
   font-weight: bold;
-  letter-spacing: 3px;
+  letter-spacing: 5px;
 }
 
 .logo span {
   display: block;
+  color: white;
   font-size: 11px;
-  letter-spacing: 5px;
-  color: white;
+  letter-spacing: 6px;
 }
 
-nav {
+.bridge-nav {
   display: flex;
+  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 24px;
+  padding: 30px 10px 12px;
 }
 
-nav a {
-  color: white;
+.bridge-nav a {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 7px solid #b8862b;
+  background:
+    radial-gradient(circle at 50% 50%, #244563, #07182b);
+  color: var(--gold-light);
   text-decoration: none;
-  font-size: 14px;
+  font-weight: bold;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 2px #f5d778,
+    0 0 14px rgba(214,173,69,.4),
+    inset 0 0 15px #000;
+  transition: .3s;
 }
 
-nav a:hover {
-  color: #d7b45a;
+.bridge-nav a:hover {
+  transform: scale(1.09);
+  box-shadow: 0 0 25px var(--gold);
+}
+
+.porthole-icon {
+  font-size: 25px;
+  margin-bottom: 3px;
 }
 
 .hero {
   text-align: center;
-  padding: 100px 20px;
-  background: linear-gradient(135deg, #102d49, #071729);
-  border-bottom: 1px solid #b99a50;
+  padding: 85px 20px;
+  background:
+    radial-gradient(ellipse at top, #244563 0%, #102c46 40%, #071729 100%);
+  border-bottom: 1px solid var(--gold);
 }
 
 .hero h1 {
-  font-size: 46px;
-  color: #e0bd65;
+  color: var(--gold-light);
+  font-size: clamp(32px, 5vw, 52px);
   margin-bottom: 20px;
 }
 
 .hero p {
-  font-size: 19px;
-  line-height: 1.7;
-  max-width: 750px;
+  max-width: 760px;
   margin: auto;
+  font-size: 18px;
 }
 
 .button {
   display: inline-block;
-  margin-top: 30px;
+  margin-top: 28px;
   padding: 14px 28px;
-  background: #c9a44c;
-  color: #071729;
+  background: var(--gold);
+  color: var(--navy);
   text-decoration: none;
   font-weight: bold;
-  border-radius: 5px;
+  border-radius: 7px;
+  transition: .2s;
 }
 
 .button:hover {
-  background: #f0d48a;
+  background: var(--gold-light);
+  transform: translateY(-2px);
 }
 
 section {
-  padding: 65px 7%;
+  padding: 65px 6%;
   text-align: center;
 }
 
-section h2 {
-  color: #d7b45a;
-  font-size: 30px;
-  margin-bottom: 18px;
+.section-title {
+  color: var(--gold-light);
+  font-size: clamp(27px, 4vw, 38px);
+  margin-bottom: 15px;
 }
 
-.intro {
-  line-height: 1.7;
+.section-intro {
+  max-width: 780px;
+  margin: 0 auto 35px;
+  color: #e4e1d7;
+  font-size: 17px;
+}
+
+.market-section {
+  background: linear-gradient(145deg, #102c46, #071729);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.market-banner {
+  max-width: 1150px;
+  margin: 0 auto 45px;
+  padding: 45px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at center, #244563, #10243b);
+  box-shadow: 0 10px 35px rgba(0,0,0,.3);
+}
+
+.market-banner h2 {
+  color: var(--gold-light);
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 15px;
+}
+
+.market-banner p {
   max-width: 750px;
   margin: auto;
+  font-size: 18px;
+}
+
+.feature-grid,
+.category-grid,
+.product-grid,
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  max-width: 1150px;
+  margin: 35px auto;
+}
+
+.feature-card,
+.category-card,
+.product-card,
+.module {
+  background: linear-gradient(145deg, #183b59, #10243b);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 25px 20px;
+  transition: .25s;
+}
+
+.feature-card:hover,
+.category-card:hover,
+.product-card:hover,
+.module:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(214,173,69,.18);
+}
+
+.feature-card h3,
+.category-card h3,
+.product-card h3,
+.module h3 {
+  color: var(--gold-light);
+  margin-bottom: 10px;
+}
+
+.feature-card p,
+.category-card p,
+.product-card p,
+.module p {
+  font-size: 15px;
+  color: #eee9dc;
+}
+
+.category-card {
+  text-decoration: none;
+  display: block;
+  cursor: pointer;
+}
+
+.category-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.market-tools {
+  max-width: 850px;
+  margin: 45px auto 25px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  background: #071729;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 12px rgba(214,173,69,.4);
+}
+
+.filter-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.filter-button {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+  padding: 9px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.filter-button:hover,
+.filter-button.active {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.product-card {
+  text-align: center;
+}
+
+.product-placeholder {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.18);
+  border: 1px dashed #b99a50;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 48px;
+}
+
+.product-status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--gold-light);
+  background: rgba(214,173,69,.12);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.product-card[hidden] {
+  display: none;
+}
+
+.ship-section {
+  background: #07182b;
+}
+
+.ship-section img {
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  margin-top: 20px;
 }
 
 .modules {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
-  margin-top: 35px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 
 .module {
-  background: #102943;
-  border: 1px solid #b99a50;
-  border-radius: 9px;
-  padding: 30px 20px;
+  padding: 30px 22px;
 }
 
 .module h3 {
-  color: #e0bd65;
-  margin-bottom: 15px;
-  font-size: 21px;
-}
-
-.module p {
-  line-height: 1.6;
-  font-size: 15px;
+  font-size: 22px;
 }
 
 footer {
-  background: #04101e;
-  border-top: 2px solid #c9a44c;
-  padding: 30px 15px;
+  background: #030d18;
+  border-top: 2px solid var(--gold);
+  padding: 35px 20px;
   text-align: center;
-  line-height: 1.8;
+  line-height: 2;
 }
 
-@media(max-width: 600px) {
-  header {
-    justify-content: center;
-    text-align: center;
-  }
-
-  nav {
-    justify-content: center;
-  }
-
-  .hero h1 {
-    font-size: 32px;
-  }
-} 
-/* =================================
-   DN FLEET - KAPITAENSBRUECKE
-   Goldene Bullaugen-Navigation
-================================= */
-
-.bridge-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 22px;
-    padding: 30px 15px;
-    background: linear-gradient(135deg, #07182b, #102c46);
-    border-top: 2px solid #d6ad45;
-    border-bottom: 2px solid #d6ad45;
+footer strong {
+  color: var(--gold-light);
 }
 
-
-.bridge-nav a {
-    width: 105px;
-    height: 105px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-
-    border-radius: 50%;
-    border: 8px solid #b8862b;
-
-    background:
-        radial-gradient(circle at 50% 9%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
-        radial-gradient(circle at 91% 50%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
-        radial-gradient(circle at 50% 91%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
-        radial-gradient(circle at 9% 50%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
-        radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.35), transparent 40%),
-        radial-gradient(circle, #244563, #07182b);
-
-    color: #ffd778;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-
-    box-shadow:
-        0 0 0 2px #f5d778,
-        0 0 0 5px #704817,
-        inset 0 0 8px rgba(255,255,255,0.25),
-        inset 0 0 18px #000,
-        0 5px 18px rgba(214,173,69,0.45);
-
-    transition: all 0.35s ease;
+footer a {
+  color: var(--gold-light);
+  text-decoration: none;
 }
 
-.bridge-nav a:hover {
-    transform: scale(1.10);
-
-    background:
-        radial-gradient(circle at 50% 9%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
-        radial-gradient(circle at 91% 50%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
-        radial-gradient(circle at 50% 91%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
-        radial-gradient(circle at 9% 50%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
-        radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.5), transparent 40%),
-        radial-gradient(circle, #496b88, #102c46);
-
-    box-shadow:
-        0 0 0 2px #fff0a0,
-        0 0 0 5px #b8862b,
-        0 0 30px #f5d778,
-        inset 0 0 15px rgba(255,255,255,0.3);
-
-}
-
-.porthole-icon {
-    font-size: 28px;
+footer a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 600px) {
-    .bridge-nav {
-        gap: 12px;
-    }
+  header {
+    padding: 20px 10px;
+  }
 
-    .bridge-nav a {
-        width: 85px;
-        height: 85px;
-        font-size: 11px;
-    }
+  .logo {
+    font-size: 28px;
+  }
+
+  .bridge-nav {
+    gap: 14px;
+  }
+
+  .bridge-nav a {
+    width: 82px;
+    height: 82px;
+    font-size: 10px;
+    border-width: 6px;
+  }
+
+  .porthole-icon {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding: 60px 18px;
+  }
+
+  section {
+    padding: 48px 18px;
+  }
 }
-
 </style>
 </head>
 
@@ -259,341 +406,318 @@ footer {
   </div>
 
   <nav class="bridge-nav">
-    <a href="#start">Startseite</a>
-    <a href="#market">MARKET</a>
-    <a href="#live">LIVE</a>
-    <a href="#business">BUSINESS</a>
-    <a href="#academy">ACADEMY</a>
+    <a href="#start">
+      <span class="porthole-icon">⚓</span>
+      START
+    </a>
+    <a href="#market">
+      <span class="porthole-icon">🛍️</span>
+      MARKET
+    </a>
+    <a href="#live">
+      <span class="porthole-icon">📺</span>
+      LIVE
+    </a>
+    <a href="#business">
+      <span class="porthole-icon">🚢</span>
+      BUSINESS
+    </a>
+    <a href="#academy">
+      <span class="porthole-icon">🎓</span>
+      ACADEMY
+    </a>
   </nav>
 </header>
 
-<div class="hero" id="start">
+<main>
+
+<section class="hero" id="start">
   <h1>Willkommen an Bord!</h1>
   <p>
     DN FLEET – Discount Network.
     Gemeinsam entdecken wir neue Möglichkeiten,
     attraktive Angebote und eine starke Gemeinschaft.
-    Werde Teil unserer Crew!
+    Werde Teil unserer Crew und gehe mit uns auf Erfolgskurs!
   </p>
-  <a class="button" href="#business">Jetzt mehr erfahren</a>
-</div>
+  <a class="button" href="#market">Zum DN FLEET MARKET</a>
+</section>
 
-<section id="market">
-  <h2>DN FLEET MARKET</h2>
-  <p class="intro">
-    Entdecke interessante Produkte, Angebote und
-    Einkaufsvorteile in unserem Online-Marktplatz.
+<section class="market-section" id="market">
+
+  <div class="market-banner">
+    <h2>DN FLEET MARKET</h2>
+    <p>
+      Willkommen an Bord unseres Marktplatzes!
+      Entdecke künftig ein vielfältiges Sortiment,
+      interessante Hersteller und ausgewählte Angebote
+      aus unserem Netzwerk.
+    </p>
+    <a class="button" href="#produktwelten">Produktwelten entdecken</a>
+  </div>
+
+  <h2 class="section-title">Dein Marktplatz auf einen Blick</h2>
+  <p class="section-intro">
+    Ein Marktplatz, viele Möglichkeiten.
+    Wir bereiten hier unsere Produktwelten und Angebote vor.
   </p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Sortiment A–Z</h3>
+      <p>Unser Marktplatz soll Produkte aus vielen Bereichen vereinen.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Besondere Angebote</h3>
+      <p>Hier werden künftig Aktionen und ausgewählte Angebote vorgestellt.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Produktpartner</h3>
+      <p>Hersteller und Anbieter können Teil unseres Netzwerks werden.</p>
+      <a href="mailto:info@dnfleet.de?subject=Produktpartner%20DN%20FLEET"
+         style="color:#f3d783;font-weight:bold;">
+        Kontakt aufnehmen
+      </a>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="produktwelten">Unsere Produktwelten</h2>
+  <p class="section-intro">
+    Von Haushalt bis Technik: Hier entsteht die Übersicht
+    unserer zukünftigen Kategorien.
+  </p>
+
+  <div class="category-grid">
+    <a class="category-card" href="#produkte" data-category="Haushalt">
+      <div class="category-icon">🏠</div>
+      <h3>Haushalt & Wohnen</h3>
+      <p>Praktische Helfer und schöne Dinge für dein Zuhause.</p>
+    </a>
+
+    <a class="category-card" href="#produkte" data-category="Technik">
+      <div class="category-icon">💻</div>
+      <h3>Technik & Elektronik</h3>
+      <p>Technik, Geräte und digitale Helfer.</p>
+    </a>
+
+    <a class="category-card" href="#produkte" data-category="Beauty">
+      <div class="category-icon">💄</div>
+      <h3>Beauty & Pflege</h3>
+      <p>Pflege, Schönheit und persönliche Produkte.</p>
+    </a>
+
+    <a class="category-card" href="#produkte" data-category="Gesundheit">
+      <div class="category-icon">🌿</div>
+      <h3>Gesundheit & Wellness</h3>
+      <p>Produkte für Wohlbefinden und Alltag.</p>
+    </a>
+
+    <a class="category-card" href="#produkte" data-category="Freizeit">
+      <div class="category-icon">⚽</div>
+      <h3>Freizeit & Sport</h3>
+      <p>Hobbys, Bewegung und Freizeitgestaltung.</p>
+    </a>
+
+    <a class="category-card" href="#produkte" data-category="Angebote">
+      <div class="category-icon">🎁</div>
+      <h3>Angebote & Aktionen</h3>
+      <p>Besondere Aktionen und zukünftige Highlights.</p>
+    </a>
+  </div>
+
+  <div class="market-tools" id="produkte">
+    <h2 class="section-title">Unsere Produktauswahl</h2>
+    <p class="section-intro">
+      Dieser Bereich wird vorbereitet.
+      Die Produktangebote werden später durch die DN FLEET Verwaltung eingestellt.
+    </p>
+
+    <input
+      class="search-input"
+      id="produktSuche"
+      type="search"
+      placeholder="🔍 Produktwelt suchen ..."
+      aria-label="Produktwelt suchen"
+    >
+
+    <div class="filter-row">
+      <button class="filter-button active" data-filter="Alle">Alle</button>
+      <button class="filter-button" data-filter="Haushalt">Haushalt</button>
+      <button class="filter-button" data-filter="Technik">Technik</button>
+      <button class="filter-button" data-filter="Beauty">Beauty</button>
+      <button class="filter-button" data-filter="Gesundheit">Gesundheit</button>
+      <button class="filter-button" data-filter="Freizeit">Freizeit</button>
+      <button class="filter-button" data-filter="Angebote">Angebote</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="produktRaster">
+
+    <div class="product-card" data-category="Haushalt">
+      <div class="product-placeholder">🏠</div>
+      <h3>Haushalt & Wohnen</h3>
+      <p>Hier erscheinen später ausgewählte Produkte aus dem Bereich Haushalt.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+    <div class="product-card" data-category="Technik">
+      <div class="product-placeholder">💻</div>
+      <h3>Technik & Elektronik</h3>
+      <p>Hier entsteht unsere Auswahl an Technik und Elektronik.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+    <div class="product-card" data-category="Beauty">
+      <div class="product-placeholder">💄</div>
+      <h3>Beauty & Pflege</h3>
+      <p>Hier werden später Pflege- und Schönheitsprodukte vorgestellt.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+    <div class="product-card" data-category="Gesundheit">
+      <div class="product-placeholder">🌿</div>
+      <h3>Gesundheit & Wellness</h3>
+      <p>Dieser Bereich ist für zukünftige Wellness-Angebote vorbereitet.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+    <div class="product-card" data-category="Freizeit">
+      <div class="product-placeholder">⚽</div>
+      <h3>Freizeit & Sport</h3>
+      <p>Hier findest du später Produkte für Sport und Freizeit.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+    <div class="product-card" data-category="Angebote">
+      <div class="product-placeholder">🎁</div>
+      <h3>Angebote & Aktionen</h3>
+      <p>Hier werden künftig besondere Angebote veröffentlicht.</p>
+      <span class="product-status">Produkte folgen</span>
+    </div>
+
+  </div>
+
+  <p style="color:#f3d783;margin-top:35px;font-weight:bold;">
+    DN FLEET MARKET – Gemeinsam entdecken. Gemeinsam profitieren.
+  </p>
+
 </section>
 
 <section id="live">
-  <h2>DN FLEET LIVE</h2>
-  <p class="intro">
-    Erlebe unsere regelmäßigen Live-Shopping-Veranstaltungen
-    und entdecke Produkte direkt in der Präsentation.
+  <h2 class="section-title">DN FLEET LIVE</h2>
+  <p class="section-intro">
+    Erlebe künftig unsere Live-Shopping-Veranstaltungen,
+    Produktpräsentationen und besonderen Aktionen.
   </p>
+  <div class="feature-card" style="max-width:650px;margin:auto;">
+    <h3>Unsere Live-Bühne</h3>
+    <p>Dieser Bereich wird für zukünftige Live-Shopping-Events vorbereitet.</p>
+    <span class="product-status">Vorbereitung läuft</span>
+  </div>
 </section>
 
 <section id="business">
-  <h2>DN FLEET BUSINESS</h2>
-  <p class="intro">
-    Werde Teil unserer Partnerschaft und gestalte
-    gemeinsam mit uns deine geschäftliche Zukunft.
+  <h2 class="section-title">DN FLEET BUSINESS</h2>
+  <p class="section-intro">
+    Werde Teil unserer Partnerschaft.
+    Gemeinsam verbinden wir Hersteller, Kunden und eine starke Crew.
   </p>
-  <a class="button" href="mailto:info@dnfleet.de">
+  <a class="button" href="mailto:info@dnfleet.de?subject=DN%20FLEET%20Business">
     Kontakt aufnehmen
   </a>
 </section>
 
 <section id="academy">
-  <h2>DN FLEET ACADEMY</h2>
-  <p class="intro">
-    Lernen, Wissen aufbauen und gemeinsam
-    weiterkommen. Unsere Akademie begleitet
-    dich auf deinem Weg zum Erfolg.
+  <h2 class="section-title">DN FLEET ACADEMY</h2>
+  <p class="section-intro">
+    Lernen, Wissen aufbauen und gemeinsam weiterkommen.
+    Unsere Akademie soll dich auf deinem Weg begleiten.
+  </p>
+  <div class="feature-card" style="max-width:650px;margin:auto;">
+    <h3>Wissen an Bord</h3>
+    <p>Hier entstehen künftig Lernangebote, Kurse und Zertifikate.</p>
+    <span class="product-status">Vorbereitung läuft</span>
+  </div>
+</section>
+
+<section class="ship-section" id="dn-fleet-schiff">
+  <h2 class="section-title">DN FLEET ONE – Gemeinsam auf Erfolgskurs</h2>
+  <img
+    src="DN%20FLEET%20im%20goldenen%20Sonnenuntergang.png"
+    alt="DN FLEET Schiff im goldenen Sonnenuntergang"
+  >
+  <p style="margin-top:20px;">
+    Willkommen an Bord unserer Flotte!
   </p>
 </section>
-  <section id="dn-fleet-schiff" style="
-    padding: 40px 20px;
-    background: #07182b;
-    text-align: center;
-">
-    <h2 style="color: #d6ad45; margin-bottom: 25px;">
-        DN FLEET ONE – Gemeinsam auf Erfolgskurs
-    </h2>
 
-    <img
-        src="DN%20FLEET%20im%20goldenen%20Sonnenuntergang.png"
-        alt="DN FLEET ONE im goldenen Sonnenuntergang"
-        style="
-            width: 100%;
-            max-width: 1100px;
-            height: auto;
-            border-radius: 12px;
-        "
-    >
-
-    <p style="color: white; margin-top: 20px;">
-        Willkommen an Bord unserer Flotte!
-    </p>
-</section>
+</main>
 
 <footer>
-<!-- DN FLEET MARKET -->
-<section id="market" style="
-  padding: 55px 20px;
-  background: linear-gradient(135deg, #07182b, #102c46);
-  color: white;
-  text-align: center;
-  border-top: 2px solid #d6ad45;
-">
-
-  <h2 style="color:#d6ad45; font-size:32px;">
-    DN FLEET MARKET
-  </h2>
-
-  <p style="font-size:18px; max-width:750px; margin:20px auto 35px;">
-    Willkommen auf unserem Marktplatz!
-    Entdecke attraktive Produkte, besondere Angebote
-    und interessante Hersteller aus unserem Netzwerk.
-  </p>
-
-  <div style="
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:22px;
-    max-width:1000px;
-    margin:auto;
-  ">
-
-    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
-      <h3 style="color:#d6ad45;">Sortiment A–Z</h3>
-      <p>Entdecke unser wachsendes Produktsortiment.</p>
-    </div>
-
-    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
-      <h3 style="color:#d6ad45;">Angebote</h3>
-      <p>Besondere Aktionen und attraktive Schnäppchen entdecken.</p>
-    </div>
-
-    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
-      <h3 style="color:#d6ad45;">Produktpartner</h3>
-      <p>Hersteller und Anbieter können Teil unseres Marktplatzes werden.</p>
-      <a href="mailto:info@dnfleet.de?subject=Produktpartner"
-         style="color:#d6ad45; font-weight:bold;">
-         Jetzt Kontakt aufnehmen
-      </a>
-    </div>
-
-  </div>
-
- 
-<!-- PRODUKTKATEGORIEN -->
-<h2 style="color:#d6ad45; margin:45px 0 25px;">
-  Unsere Produktwelten
-</h2>
-
-<div style="
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:18px;
-  max-width:1000px;
-  margin:0 auto;
-">
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">🏠</div>
-    <h3 style="color:#d6ad45;">Haushalt</h3>
-    <p>Alles für ein schönes Zuhause.</p>
-  </div>
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">💻</div>
-    <h3 style="color:#d6ad45;">Technik</h3>
-    <p>Elektronik und moderne Technik.</p>
-  </div>
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">💄</div>
-    <h3 style="color:#d6ad45;">Beauty</h3>
-    <p>Pflege, Schönheit und Wohlbefinden.</p>
-  </div>
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">🌿</div>
-    <h3 style="color:#d6ad45;">Gesundheit</h3>
-    <p>Produkte für dein Wohlbefinden.</p>
-  </div>
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">⚽</div>
-    <h3 style="color:#d6ad45;">Freizeit</h3>
-    <p>Sport, Hobby und Freizeit.</p>
-  </div>
-
-  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
-    <div style="font-size:35px;">🎁</div>
-    <h3 style="color:#d6ad45;">Sonderangebote</h3>
-    <p>Besondere Angebote entdecken.</p>
-  </div>
-
-</div>
-<!-- ENDE PRODUKTKATEGORIEN -->
-  
-<!-- DN FLEET MARKET PRODUKTÜBERSICHT -->
-<section id="produkte" style="padding:40px 20px; background:#07182b; text-align:center;">
-
-  <h2 style="color:#d6ad45; margin-bottom:15px;">
-    Unsere Produktauswahl
-  </h2>
-
-  <p style="color:white; margin-bottom:30px;">
-    Entdecke ausgewählte Produkte unserer Partner.
-  </p>
-<div style="max-width:600px; margin:0 auto 30px auto;">
-  <input
-    type="search"
-    id="produktSuche"
-    placeholder="🔍 Produkt suchen ..."
-    oninput="
-      const suche = this.value.toLowerCase();
-      document.querySelectorAll('#produktRaster > div').forEach(p => {
-        p.style.display = p.innerText.toLowerCase().includes(suche) ? '' : 'none';
-      });
-    "
-    style="
-      width:100%;
-      padding:16px;
-      border:2px solid #d6ad45;
-      border-radius:12px;
-      background:#102c46;
-      color:white;
-      font-size:16px;
-      outline:none;
-    "
-  >
-</div>
-  <div id="produktRaster" style="
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-max-width:1100px;
-margin:0 auto;
-">
-
-  <!-- PRODUKT 1 -->
- 
-
-<div style="
-  background:#102c46;
-  border:2px solid #d6ad45;
-  border-radius:16px;
-  padding:25px;
-  text-align:center;
-  color:white;
-  box-shadow:0 4px 12px rgba(0,0,0,0.25);
-">
-<img src="dn-fleet-bratpfanne.png"
-     alt="Premium-Bratpfanne"
-     style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
-  <div style="
-    font-size:65px;
-    margin-bottom:15px;
-  "></div>
-
-  <h3 style="
-    color:#d6ad45;
-    font-size:22px;
-    margin-bottom:12px;
-  ">
-    Premium-Edelstahl-Bratpfanne
-  </h3>
-
-  <p style="color:white;">
-    Hochwertige Edelstahl-Bratpfanne mit Glasdeckel für vielseitiges Kochen im Alltag.
-  </p>
-
-  <p style="color:#d6ad45;font-weight:bold;">
-    Verkaufspreis: Preis folgt
-  </p>
-
- 
-
-  <p style="color:#d6ad45;font-weight:bold;">
-    Produktdetails folgen
-  </p>
-
-</div>
-
-  
-<!-- PRODUKT 2 -->
-<div style="background:#102c46;
-border:2px solid #d6ad45;
-border-radius:14px;
-padding:20px;
-text-align:center;">
-
- <img src="dn-fleet-pflegecreme.png"
-alt="DN FLEET Premium-Pflegecreme"
-style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
-
-  <h3 style="color:#d6ad45;">
-    Gesundheit &amp; Wellness
-  </h3>
-
-  <p style="color:white;">
-    Produkte für Wohlbefinden, Pflege und einen bewussten Alltag.
-  </p>
-
-  <p style="color:#d6ad45;font-weight:bold;">
-    Entdecke unsere Wellness-Auswahl
-  </p>
-
-  <button type="button"
-  style="background:#d6ad45;
-  padding:12px 22px;
-  border:0;
-  border-radius:7px;
-  font-weight:bold;">
-    Produkte ansehen
-  </button>
-
-</div>
-
-
-  <!-- PRODUKT 3 -->
-  <div style="background:#102c46;border:2px solid #d6ad45;
-  border-radius:14px;padding:25px;text-align:center;">
-
-  <img src="dn-fleet-heißluftfritteuse.png"
-alt="DN FLEET Heißluftfritteuse"
-style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
-    <h3 style="color:#d6ad45;">Haushalt & Wohnen</h3>
-    <p style="color:white;">Nützliche Helfer für dein Zuhause.</p>
-    <p style="color:#d6ad45;">Beispielpreis: 19,90 €</p>
-
-    <button type="button" style="background:#d6ad45;
-    padding:12px 22px;border:0;border-radius:7px;font-weight:bold;">
-      Produkt ansehen
-    </button>
-  </div>
-
-</div>
-</section>
-<!-- ENDE PRODUKTÜBERSICHT -->
-
-
-  <p style="margin-top:35px; color:#d6ad45;">
-    DN FLEET MARKET – Gemeinsam entdecken. Gemeinsam profitieren.
-  </p>
-
-</section>
-<!-- ENDE DN FLEET MARKET -->
-
   <strong>DN FLEET – Discount Network</strong>
   <p>Gemeinsam auf Erfolgskurs!</p>
+  <p>
+    <a href="#start">Startseite</a> |
+    <a href="#market">MARKET</a> |
+    <a href="#business">BUSINESS</a> |
+    <a href="mailto:info@dnfleet.de">Kontakt</a>
+  </p>
   <p>© 2026 DN FLEET</p>
 </footer>
+
+<script>
+const searchInput = document.getElementById("produktSuche");
+const productCards = document.querySelectorAll(".product-card");
+const filterButtons = document.querySelectorAll(".filter-button");
+const categoryLinks = document.querySelectorAll(".category-card");
+
+let activeFilter = "Alle";
+
+function filterProducts() {
+  const search = searchInput.value.toLowerCase();
+
+  productCards.forEach(card => {
+    const category = card.dataset.category;
+    const text = card.innerText.toLowerCase();
+
+    const matchesCategory =
+      activeFilter === "Alle" || category === activeFilter;
+
+    const matchesSearch = text.includes(search);
+
+    card.hidden = !(matchesCategory && matchesSearch);
+  });
+}
+
+searchInput.addEventListener("input", filterProducts);
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    filterProducts();
+  });
+});
+
+categoryLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    activeFilter = link.dataset.category;
+
+    filterButtons.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.filter === activeFilter
+      );
+    });
+
+    filterProducts();
+  });
+});
+</script>
 
 </body>
 </html>

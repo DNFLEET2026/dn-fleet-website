@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DN FLEET – Discount Network</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #071729;
+  color: #f5f0df;
+}
+
+header {
+  background: #0b2037;
+  border-bottom: 2px solid #c9a44c;
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  color: #d7b45a;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: white;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #d7b45a;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #102d49, #071729);
+  border-bottom: 1px solid #b99a50;
+}
+
+.hero h1 {
+  font-size: 46px;
+  color: #e0bd65;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 750px;
+  margin: auto;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 28px;
+  background: #c9a44c;
+  color: #071729;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.button:hover {
+  background: #f0d48a;
+}
+
+section {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+section h2 {
+  color: #d7b45a;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.intro {
+  line-height: 1.7;
+  max-width: 750px;
+  margin: auto;
+}
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.module {
+  background: #102943;
+  border: 1px solid #b99a50;
+  border-radius: 9px;
+  padding: 30px 20px;
+}
+
+.module h3 {
+  color: #e0bd65;
+  margin-bottom: 15px;
+  font-size: 21px;
+}
+
+.module p {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+footer {
+  background: #04101e;
+  border-top: 2px solid #c9a44c;
+  padding: 30px 15px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+} 
+/* =================================
+   DN FLEET - KAPITAENSBRUECKE
+   Goldene Bullaugen-Navigation
+================================= */
+
+.bridge-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #07182b, #102c46);
+    border-top: 2px solid #d6ad45;
+    border-bottom: 2px solid #d6ad45;
+}
+
+
+.bridge-nav a {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border-radius: 50%;
+    border: 8px solid #b8862b;
+
+    background:
+        radial-gradient(circle at 50% 9%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
+        radial-gradient(circle at 91% 50%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
+        radial-gradient(circle at 50% 91%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
+        radial-gradient(circle at 9% 50%, #fff0b3 0 2px, #8a5a12 3px, transparent 5px),
+        radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.35), transparent 40%),
+        radial-gradient(circle, #244563, #07182b);
+
+    color: #ffd778;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+
+    box-shadow:
+        0 0 0 2px #f5d778,
+        0 0 0 5px #704817,
+        inset 0 0 8px rgba(255,255,255,0.25),
+        inset 0 0 18px #000,
+        0 5px 18px rgba(214,173,69,0.45);
+
+    transition: all 0.35s ease;
+}
+
+.bridge-nav a:hover {
+    transform: scale(1.10);
+
+    background:
+        radial-gradient(circle at 50% 9%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
+        radial-gradient(circle at 91% 50%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
+        radial-gradient(circle at 50% 91%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
+        radial-gradient(circle at 9% 50%, #fff8d5 0 2px, #b8862b 3px, transparent 5px),
+        radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.5), transparent 40%),
+        radial-gradient(circle, #496b88, #102c46);
+
+    box-shadow:
+        0 0 0 2px #fff0a0,
+        0 0 0 5px #b8862b,
+        0 0 30px #f5d778,
+        inset 0 0 15px rgba(255,255,255,0.3);
+
+}
+
+.porthole-icon {
+    font-size: 28px;
+}
+
+@media (max-width: 600px) {
+    .bridge-nav {
+        gap: 12px;
+    }
+
+    .bridge-nav a {
+        width: 85px;
+        height: 85px;
+        font-size: 11px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    DN FLEET
+    <span>DISCOUNT NETWORK</span>
+  </div>
+
+  <nav class="bridge-nav">
+    <a href="#start">Startseite</a>
+    <a href="#market">MARKET</a>
+    <a href="#live">LIVE</a>
+    <a href="#business">BUSINESS</a>
+    <a href="#academy">ACADEMY</a>
+  </nav>
+</header>
+
+<div class="hero" id="start">
+  <h1>Willkommen an Bord!</h1>
+  <p>
+    DN FLEET – Discount Network.
+    Gemeinsam entdecken wir neue Möglichkeiten,
+    attraktive Angebote und eine starke Gemeinschaft.
+    Werde Teil unserer Crew!
+  </p>
+  <a class="button" href="#business">Jetzt mehr erfahren</a>
+</div>
+
+<section id="market">
+  <h2>DN FLEET MARKET</h2>
+  <p class="intro">
+    Entdecke interessante Produkte, Angebote und
+    Einkaufsvorteile in unserem Online-Marktplatz.
+  </p>
+</section>
+
+<section id="live">
+  <h2>DN FLEET LIVE</h2>
+  <p class="intro">
+    Erlebe unsere regelmäßigen Live-Shopping-Veranstaltungen
+    und entdecke Produkte direkt in der Präsentation.
+  </p>
+</section>
+
+<section id="business">
+  <h2>DN FLEET BUSINESS</h2>
+  <p class="intro">
+    Werde Teil unserer Partnerschaft und gestalte
+    gemeinsam mit uns deine geschäftliche Zukunft.
+  </p>
+  <a class="button" href="mailto:info@dnfleet.de">
+    Kontakt aufnehmen
+  </a>
+</section>
+
+<section id="academy">
+  <h2>DN FLEET ACADEMY</h2>
+  <p class="intro">
+    Lernen, Wissen aufbauen und gemeinsam
+    weiterkommen. Unsere Akademie begleitet
+    dich auf deinem Weg zum Erfolg.
+  </p>
+</section>
+  <section id="dn-fleet-schiff" style="
+    padding: 40px 20px;
+    background: #07182b;
+    text-align: center;
+">
+    <h2 style="color: #d6ad45; margin-bottom: 25px;">
+        DN FLEET ONE – Gemeinsam auf Erfolgskurs
+    </h2>
+
+    <img
+        src="DN%20FLEET%20im%20goldenen%20Sonnenuntergang.png"
+        alt="DN FLEET ONE im goldenen Sonnenuntergang"
+        style="
+            width: 100%;
+            max-width: 1100px;
+            height: auto;
+            border-radius: 12px;
+        "
+    >
+
+    <p style="color: white; margin-top: 20px;">
+        Willkommen an Bord unserer Flotte!
+    </p>
+</section>
+
+<footer>
+<!-- DN FLEET MARKET -->
+<section id="market" style="
+  padding: 55px 20px;
+  background: linear-gradient(135deg, #07182b, #102c46);
+  color: white;
+  text-align: center;
+  border-top: 2px solid #d6ad45;
+">
+
+  <h2 style="color:#d6ad45; font-size:32px;">
+    DN FLEET MARKET
+  </h2>
+
+  <p style="font-size:18px; max-width:750px; margin:20px auto 35px;">
+    Willkommen auf unserem Marktplatz!
+    Entdecke attraktive Produkte, besondere Angebote
+    und interessante Hersteller aus unserem Netzwerk.
+  </p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+    max-width:1000px;
+    margin:auto;
+  ">
+
+    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
+      <h3 style="color:#d6ad45;">Sortiment A–Z</h3>
+      <p>Entdecke unser wachsendes Produktsortiment.</p>
+    </div>
+
+    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
+      <h3 style="color:#d6ad45;">Angebote</h3>
+      <p>Besondere Aktionen und attraktive Schnäppchen entdecken.</p>
+    </div>
+
+    <div style="background:#102c46; border:2px solid #d6ad45; border-radius:14px; padding:25px;">
+      <h3 style="color:#d6ad45;">Produktpartner</h3>
+      <p>Hersteller und Anbieter können Teil unseres Marktplatzes werden.</p>
+      <a href="mailto:info@dnfleet.de?subject=Produktpartner"
+         style="color:#d6ad45; font-weight:bold;">
+         Jetzt Kontakt aufnehmen
+      </a>
+    </div>
+
+  </div>
+
+ 
+<!-- PRODUKTKATEGORIEN -->
+<h2 style="color:#d6ad45; margin:45px 0 25px;">
+  Unsere Produktwelten
+</h2>
+
+<div style="
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+  max-width:1000px;
+  margin:0 auto;
+">
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">🏠</div>
+    <h3 style="color:#d6ad45;">Haushalt</h3>
+    <p>Alles für ein schönes Zuhause.</p>
+  </div>
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">💻</div>
+    <h3 style="color:#d6ad45;">Technik</h3>
+    <p>Elektronik und moderne Technik.</p>
+  </div>
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">💄</div>
+    <h3 style="color:#d6ad45;">Beauty</h3>
+    <p>Pflege, Schönheit und Wohlbefinden.</p>
+  </div>
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">🌿</div>
+    <h3 style="color:#d6ad45;">Gesundheit</h3>
+    <p>Produkte für dein Wohlbefinden.</p>
+  </div>
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">⚽</div>
+    <h3 style="color:#d6ad45;">Freizeit</h3>
+    <p>Sport, Hobby und Freizeit.</p>
+  </div>
+
+  <div style="border:2px solid #d6ad45;border-radius:12px;padding:25px;">
+    <div style="font-size:35px;">🎁</div>
+    <h3 style="color:#d6ad45;">Sonderangebote</h3>
+    <p>Besondere Angebote entdecken.</p>
+  </div>
+
+</div>
+<!-- ENDE PRODUKTKATEGORIEN -->
+  
+<!-- DN FLEET MARKET PRODUKTÜBERSICHT -->
+<section id="produkte" style="padding:40px 20px; background:#07182b; text-align:center;">
+
+  <h2 style="color:#d6ad45; margin-bottom:15px;">
+    Unsere Produktauswahl
+  </h2>
+
+  <p style="color:white; margin-bottom:30px;">
+    Entdecke ausgewählte Produkte unserer Partner.
+  </p>
+<div style="max-width:600px; margin:0 auto 30px auto;">
+  <input
+    type="search"
+    id="produktSuche"
+    placeholder="🔍 Produkt suchen ..."
+    oninput="
+      const suche = this.value.toLowerCase();
+      document.querySelectorAll('#produktRaster > div').forEach(p => {
+        p.style.display = p.innerText.toLowerCase().includes(suche) ? '' : 'none';
+      });
+    "
+    style="
+      width:100%;
+      padding:16px;
+      border:2px solid #d6ad45;
+      border-radius:12px;
+      background:#102c46;
+      color:white;
+      font-size:16px;
+      outline:none;
+    "
+  >
+</div>
+  <div id="produktRaster" style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1100px;
+margin:0 auto;
+">
+
+  <!-- PRODUKT 1 -->
+ 
+
+<div style="
+  background:#102c46;
+  border:2px solid #d6ad45;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  color:white;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+">
+<img src="dn-fleet-bratpfanne.png"
+     alt="Premium-Bratpfanne"
+     style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
+  <div style="
+    font-size:65px;
+    margin-bottom:15px;
+  "></div>
+
+  <h3 style="
+    color:#d6ad45;
+    font-size:22px;
+    margin-bottom:12px;
+  ">
+    Premium-Edelstahl-Bratpfanne
+  </h3>
+
+  <p style="color:white;">
+    Hochwertige Edelstahl-Bratpfanne mit Glasdeckel für vielseitiges Kochen im Alltag.
+  </p>
+
+  <p style="color:#d6ad45;font-weight:bold;">
+    Verkaufspreis: Preis folgt
+  </p>
+
+ 
+
+  <p style="color:#d6ad45;font-weight:bold;">
+    Produktdetails folgen
+  </p>
+
+</div>
+
+  
+<!-- PRODUKT 2 -->
+<div style="background:#102c46;
+border:2px solid #d6ad45;
+border-radius:14px;
+padding:20px;
+text-align:center;">
+
+ <img src="dn-fleet-pflegecreme.png"
+alt="DN FLEET Premium-Pflegecreme"
+style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
+
+  <h3 style="color:#d6ad45;">
+    Gesundheit &amp; Wellness
+  </h3>
+
+  <p style="color:white;">
+    Produkte für Wohlbefinden, Pflege und einen bewussten Alltag.
+  </p>
+
+  <p style="color:#d6ad45;font-weight:bold;">
+    Entdecke unsere Wellness-Auswahl
+  </p>
+
+  <button type="button"
+  style="background:#d6ad45;
+  padding:12px 22px;
+  border:0;
+  border-radius:7px;
+  font-weight:bold;">
+    Produkte ansehen
+  </button>
+
+</div>
+
+
+  <!-- PRODUKT 3 -->
+  <div style="background:#102c46;border:2px solid #d6ad45;
+  border-radius:14px;padding:25px;text-align:center;">
+
+  <img src="dn-fleet-heißluftfritteuse.png"
+alt="DN FLEET Heißluftfritteuse"
+style="width:100%; max-width:280px; height:auto; border-radius:12px; margin-bottom:15px;">
+    <h3 style="color:#d6ad45;">Haushalt & Wohnen</h3>
+    <p style="color:white;">Nützliche Helfer für dein Zuhause.</p>
+    <p style="color:#d6ad45;">Beispielpreis: 19,90 €</p>
+
+    <button type="button" style="background:#d6ad45;
+    padding:12px 22px;border:0;border-radius:7px;font-weight:bold;">
+      Produkt ansehen
+    </button>
+  </div>
+
+</div>
+</section>
+<!-- ENDE PRODUKTÜBERSICHT -->
+
+
+  <p style="margin-top:35px; color:#d6ad45;">
+    DN FLEET MARKET – Gemeinsam entdecken. Gemeinsam profitieren.
+  </p>
+
+</section>
+<!-- ENDE DN FLEET MARKET -->
+
+  <strong>DN FLEET – Discount Network</strong>
+  <p>Gemeinsam auf Erfolgskurs!</p>
+  <p>© 2026 DN FLEET</p>
+</footer>
+
+</body>
+</html>
